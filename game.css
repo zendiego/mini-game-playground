@@ -271,3 +271,4 @@ body:has(.rtc) .deck .row5{--cw:calc(var(--u)*42);--ch:calc(var(--u)*54);bottom:
 .tall.touch:has(.rtc) #pads button{bottom:calc(var(--u)*(10 + var(--y)*31.500))}body:has(.rtc):has(.msh.on) #pads{visibility:hidden}
 .tall.play:has(.deck) #corner{bottom:auto;top:calc(var(--u)*34)}
 .touch .ccards .ccard b.lg,.touch .ccards:has(.ccard:nth-child(6)) b.lg{font-size:calc(var(--u)*5.6);line-height:1.27}body:not(.touch) .ccards:has(.ccard:nth-child(6)) b.lg{font-size:calc(var(--u)*3.9);line-height:1.45}
+.ccard{position:relative}.ccard u{position:absolute;left:4%;top:4%;min-width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:calc(var(--u)*4);background:#141a3c;color:#fff;font-size:calc(var(--u)*6);line-height:calc(var(--u)*8);text-align:center;text-decoration:none}.ccard.off u{display:none}body:not(.touch) .ccard u{min-width:calc(var(--u)*5.5);height:calc(var(--u)*5.5);font-size:calc(var(--u)*4.2);line-height:calc(var(--u)*5.5)}
