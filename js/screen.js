@@ -35,18 +35,27 @@ const full = () => !!(document.fullscreenElement || document.webkitFullscreenEle
 /* the phone may only be told which way to sit while the game has the whole screen */
 const sit = () => { try { const o = screen.orientation; if (side) { const p = o.lock('landscape'); if (p) p.catch(() => { }); } else o.unlock(); } catch (e) { } };
 const enter = () => { try { const p = req.call(root, { navigationUI: 'hide' }); p && p.then ? p.then(sit, () => { }) : sit(); } catch (e) { } };
+const leave = () => { own = true; (document.exitFullscreen || document.webkitExitFullscreen).call(document); }; let own = false;
 function label() {
-  if (!hand || !bs) return; bs.textContent = side ? 'UPRIGHT' : 'SIDEWAYS'; bs.classList.toggle('hide', !side && innerWidth > innerHeight);
+  if (!bf) return; if (!hand) { bf.textContent = (full() ? 'SMALL SCREEN' : 'FULL SCREEN') + ' (B)'; return bf.classList.toggle('hide', !can); }
+  bs.textContent = side ? 'UPRIGHT' : 'SIDEWAYS'; bs.classList.toggle('hide', !side && innerWidth > innerHeight);
   bf.textContent = full() ? 'SMALL SCREEN' : 'FULL SCREEN'; bf.classList.toggle('hide', app || !(can || iphone));
 }
 if (hand && bs) {
   bs.onclick = () => { side = !side; try { localStorage.setItem(KEEP, side ? '1' : '0'); } catch (e) { } if (full() || app) sit(); else if (side && can) enter(); dispatchEvent(new Event('resize')); };
   bf.onclick = () => {
-    if (full()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (can) return enter();
+    if (full()) return leave(); if (can) return enter();
     const d = document.createElement('div'); d.id = 'tip';
     d.innerHTML = '<div class="glass"><b>FULL SCREEN ON IPHONE</b><p>1. Tap the <b>Share</b> button.</p><p>2. Pick <b>Add to Home Screen</b>.</p><p>3. Open REDNECK from there.</p><button>ALRIGHTY</button></div>';
     d.onclick = e => { if (e.target === d || e.target.closest('button')) d.remove(); }; body.append(d);
   };
   for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, label);
   if (app) sit();
+}
+/* a computer: the button or the B key (B for big; no event uses it). Esc is the browser's way out, and as Esc always means pause here, an event waits when it is used. */
+if (!hand && bf && can) {
+  body.classList.add('desk'); const flip = () => full() ? leave() : enter();
+  bf.onclick = () => { bf.blur(); flip(); };
+  addEventListener('keydown', e => { if (e.code === 'KeyB' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) flip(); });
+  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { label(); if (full()) own = false; else if (!own) $('bq').click(); else own = false; });
 }

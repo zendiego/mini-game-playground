@@ -241,6 +241,7 @@ body:not(.tall):has(.silm) #pop{top:22%}body:not(.tall):has(.silm) #pads button[
 /* a phone lies down when the player asks: screen.js turns the page, and offers full screen */
 body.turn{position:fixed;top:0;right:auto;bottom:auto;transform:rotate(90deg);transform-origin:0 0;--ex:33vh}body.turn *{touch-action:none}
 .play #bf,.play #bs{display:none}
+body.desk.play:has(#ui .mid) #corner{top:auto;bottom:calc(var(--u)*3);z-index:5}body.desk.play:has(#ui .mid) #bf{display:block}body.desk.play:has(#ui .mid) #bq{display:none}
 #tip{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(10,14,38,.6)}#tip>div{padding:calc(var(--u)*7) calc(var(--u)*10);font-size:calc(var(--u)*6);text-align:center}#tip p{margin:calc(var(--u)*3) 0;text-align:left}
 /* the catapult by thumb: a big GAS on the right, the animals in a row between or above the buttons */
 .ynk .yk{font-size:8.5px;stroke:none!important;fill:#fff}.ynk .yv{font-size:15px;letter-spacing:-.4px;stroke:none!important;fill:#fff}.ynk .mg text{fill:#141a3c}
