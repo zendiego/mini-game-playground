@@ -26,7 +26,7 @@ button.sel{box-shadow:0 0 0 calc(var(--u)*.9) var(--cyan)}
 #title{justify-content:space-between;padding:calc(var(--u)*11) 0 calc(var(--u)*13)}
 #title .menu{display:flex;gap:calc(var(--u)*4)}.tall #title .menu{flex-direction:column;width:calc(var(--u)*120)}
 #title .menu button small{display:block;font-size:calc(var(--u)*3.1);font-weight:500;opacity:.8;margin-top:calc(var(--u)*.5)}
-.tall h1 span{display:block}.tall #title h1{font-size:calc(var(--u)*34)}.tall #title{padding:calc(var(--u)*26) 0 calc(var(--u)*34)}
+.tall h1 span{display:block}.tall #title h1{font-size:calc(var(--u)*31)}.tall #title{padding:calc(var(--u)*26) 0 calc(var(--u)*34)}
 /* the cast */
 #cast{display:grid;grid-template-columns:calc(var(--u)*212) 1fr;gap:calc(var(--u)*6);padding:calc(var(--u)*7) calc(var(--u)*8);align-items:center}
 #cast .left{display:flex;flex-direction:column;gap:calc(var(--u)*4)}

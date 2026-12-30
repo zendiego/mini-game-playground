@@ -1,4 +1,4 @@
-# Holler Games
+# Redneck Olympiads
 
 A comedy sports game: the big international multi-sport games, held in a farm valley called Possum Hollow. 54 events, for phone or computer.
 

@@ -1,4 +1,4 @@
-/* HOLLER GAMES: the running order. Title, cast, events, tables, podium. */
+/* REDNECK OLYMPIADS: the running order. Title, cast, events, tables, podium. */
 import { stage, drop, size, look, draw, listen, pads, view, cam, held, touch, aside } from './core.js';
 import { CAST, who } from './people.js';
 import { clamp } from './geo.js';
@@ -30,7 +30,7 @@ const after = (s, f) => timers.push([s, f]);
 function goHome() { act = null; run = null; timers = []; hud.show(false); if (home && home.dead) home = null; if (!home) home = new Home(); listen(uiKeys); snd.level(.5); snd.play('porch'); }
 function title() {
   goHome(); home.mode = 'title'; home.cast(view.tall ? ['meemaw', 'dale', 'cletus', 'loretta'] : ['wanda', 'earl', 'meemaw', 'dale', 'cletus', 'tammy', 'otis', 'scooter', 'smoke']);
-  screen(`<div class="scr" id="title"><div><h1>HOLLER <span>GAMES</span></h1><div class="sub">THE POSSUM HOLLOW INVITATIONAL. EST. LAST TUESDAY.</div></div><div class="menu"><button data-k="all" data-first>THE WHOLE HOG<small>ALL ${EVENTS.length} EVENTS</small></button><button class="alt" data-k="few">SHORT ORDER<small>4 EVENTS, CHEF'S CHOICE</small></button><button class="alt" data-k="one">A LA CARTE<small>PICK ONE EVENT</small></button></div></div>`,
+  screen(`<div class="scr" id="title"><div><h1>REDNECK <span>OLYMPIADS</span></h1><div class="sub">THE POSSUM HOLLOW INVITATIONAL. EST. LAST TUESDAY.</div></div><div class="menu"><button data-k="all" data-first>THE WHOLE HOG<small>ALL ${EVENTS.length} EVENTS</small></button><button class="alt" data-k="few">SHORT ORDER<small>4 EVENTS, CHEF'S CHOICE</small></button><button class="alt" data-k="one">A LA CARTE<small>PICK ONE EVENT</small></button></div></div>`,
     k => { if (k === 'hover') return; const L = k === 'all' ? EVENTS.slice() : k === 'few' ? EVENTS.slice().sort(() => Math.random() - .5).slice(0, 4) : null; cast(L); });
 }
 const img = (d, id) => `img/${d}_${id}.webp`, bars = c => ['ZIP zip', 'HEFT heft', 'AIM aim', 'GRIT grit'].map(q => { const [l, k] = q.split(' '); return `<div>${l}<p>${[1, 2, 3, 4, 5].map(i => `<u class="${i <= c[k] ? 'f' : ''}"></u>`).join('')}</p></div>`; }).join('');

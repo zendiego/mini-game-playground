@@ -44,7 +44,7 @@ if (hand && bs) {
   bf.onclick = () => {
     if (full()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (can) return enter();
     const d = document.createElement('div'); d.id = 'tip';
-    d.innerHTML = '<div class="glass"><b>FULL SCREEN ON IPHONE</b><p>1. Tap the <b>Share</b> button.</p><p>2. Pick <b>Add to Home Screen</b>.</p><p>3. Open HOLLER from there.</p><button>ALRIGHTY</button></div>';
+    d.innerHTML = '<div class="glass"><b>FULL SCREEN ON IPHONE</b><p>1. Tap the <b>Share</b> button.</p><p>2. Pick <b>Add to Home Screen</b>.</p><p>3. Open REDNECK from there.</p><button>ALRIGHTY</button></div>';
     d.onclick = e => { if (e.target === d || e.target.closest('button')) d.remove(); }; body.append(d);
   };
   for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, label);
