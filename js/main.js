@@ -2,6 +2,7 @@
 import { stage, drop, size, look, draw, listen, pads, view, cam, held, touch, aside } from './core.js';
 import { CAST, who } from './people.js';
 import { clamp } from './geo.js';
+import { calm } from './rowdy.js';
 import { hud, screen, clear, uiKeys, buckle, MED, $, esc, keyed } from './ui.js';
 import * as snd from './sound.js';
 import { Home, podium } from './home.js';
@@ -58,7 +59,7 @@ function begin() {
   const G = { me: who(SAVE.me), foes: run.foes.map(who), lvl: SAVE.lvl, one: !!run.one, after, hud, sfx, form: (c, r) => form(c, e, r), /* a stat as -1 .. 1 */ stat: k => (who(SAVE.me)[k] - 3) / 2, over: false,
     count(f) { ['3', '2', '1'].forEach((n, i) => after(i * .62, () => { hud.pop(n, '', .58); sfx('count'); })); after(1.86, () => { hud.pop('GIT!', 'good', .7); sfx('go'); f(); }); },
     finish(v, o = {}) { if (G.over) return; G.over = true; after(o.wait == null ? 1.3 : o.wait, () => result(e, v, o)); } };
-  act = e.make(G); act.G = G; act.live = false; listen(uiKeys); snd.level(.32); snd.play(e.song === 'barn' ? 'porch' : e.song);
+  calm(e.gz); document.body.classList.toggle('gz', !!e.gz); act = e.make(G); act.G = G; act.live = false; listen(uiKeys); snd.level(.32); snd.play(e.song === 'barn' ? 'porch' : e.song);
   side = true; screen(`<div class="mid side"><h2>${e.name}</h2><div class="real">${run.one ? '' : `EVENT ${run.i + 1} OF ${run.list.length}. `}WHAT THEY CALL IT ON TV: ${e.real}</div><p class="joke">${e.joke}</p><div class="how">${(touch ? e.touch : e.keys).map(q => `<div>${keyed(q)}</div>`).join('')}</div><div class="row"><button class="alt" data-k="quit" data-s="back">QUIT</button><button data-k="go" data-first>LET'S GIT IT</button></div></div>`,
     k => { if (k === 'quit') return leave(); if (k === 'go') { side = false; aside(0); clear(); hud.show(true); listen({ down: (q, v) => q === 'esc' ? pause() : q === 'mute' ? mute() : act && act.live && !G.over && act.down && act.down(q, v), up: (q, v) => act && act.live && act.up && act.up(q, v) }); snd.level(.42); act.live = true; act.start(); } });
 }
