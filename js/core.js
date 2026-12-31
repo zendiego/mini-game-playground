@@ -27,7 +27,8 @@ export function size() {
 }
 /* fov is meant for a wide picture; on a tall phone it opens so that the same things stay in sight */
 export function lens(f) { view.fov = f; const a = view.w / view.h, k = Math.tan(f * Math.PI / 360) * clamp(1.5 / a, 1, 2.05); cam.aspect = a; cam.fov = Math.atan(k) * 360 / Math.PI; cam.updateProjectionMatrix(); }
-const at = new T.Vector3(), eye = new T.Vector3(), L = new T.Vector3(); let shake = 0;
+const at = new T.Vector3(), L = new T.Vector3(); let shake = 0;
+export const eye = new T.Vector3();
 /* look from a to b; k: how quickly the camera gets there (none: at once) */
 export function look(a, b, f, k, dt) { if (f && Math.abs(f - view.fov) > .02) lens(k ? lerp(view.fov, f, 1 - Math.exp(-k * dt)) : f); if (!k) { eye.set(...a); at.set(...b); } else { const t = 1 - Math.exp(-k * dt); eye.lerp(L.set(...a), t); at.lerp(L.set(...b), t); } }
 export function jolt(a) { shake = Math.max(shake, a); }
