@@ -51,3 +51,5 @@ export const zoo = () => {
     gone() { e.remove(); },
   };
 };
+/* only the face, for another meter's hub */
+export const portrait = id => Z[id] ? Z[id].art : '';
