@@ -264,7 +264,7 @@ body:has(.rtc) .deck .row5{--cw:calc(var(--u)*42);--ch:calc(var(--u)*54);bottom:
 .touch:has(.rtc) #pads{display:block;height:0;padding:0}.touch:has(.rtc) #pads button{--x:0;--y:0;position:absolute;width:calc(var(--u)*31);min-width:0;height:calc(var(--u)*31);padding:0;font-size:calc(var(--u)*6.400);line-height:1.05;font-weight:700;border-radius:calc(var(--u)*9);bottom:calc(var(--u)*(6 + var(--y)*31.500))}.touch:has(.rtc) #pads button:is([data-k=w],[data-k=s],[data-k=q],[data-k=e]){left:calc(var(--u)*(4 + var(--x)*31.500));background:rgba(47,111,160,.74)}.touch:has(.rtc) #pads button:is([data-k=u],[data-k=d],[data-k=l],[data-k=r]){right:calc(var(--u)*(4 + (2 - var(--x))*31.500));background:rgba(190,54,42,.74)}
 .touch:has(.rtc) #pads button:is([data-k=w],[data-k=u]){--x:1;--y:2}.touch:has(.rtc) #pads button:is([data-k=q],[data-k=l]){--y:1}.touch:has(.rtc) #pads button:is([data-k=e],[data-k=r]){--x:2;--y:1}.touch:has(.rtc) #pads button:is([data-k=s],[data-k=d]){--x:1}.touch:has(.rtc) #pads button.on{background:var(--lime);color:#18210a}
 .tall.touch:has(.rtc) #pads button{bottom:calc(var(--u)*(10 + var(--y)*31.500))}body:has(.rtc):has(.msh.on) #pads{visibility:hidden}
-.tall.play:has(.deck) #corner{bottom:auto;top:calc(var(--u)*34)}
+.tall.play:has(.deck) #corner,.tall.play:has(.ccards) #corner{bottom:auto;top:calc(var(--u)*34)}
 
 /* the contraptions (gizmo.js) and what else a gz event gets: comic bursts behind the words, a big main button */
 .gzm{position:absolute;left:calc(100% - var(--u)*62);top:calc(var(--u)*84);width:calc(var(--u)*98);opacity:0;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*2.5) rgba(10,8,30,.45))}
