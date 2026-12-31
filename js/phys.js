@@ -20,6 +20,7 @@ export const world = () => {
   const W = {
     list: L, ground, hit: null,
     add(o) { const b = Object.assign({ a: 0, vx: 0, vy: 0, va: 0, fr: .6, e: .05, m: 1, still: 0, awake: 0 }, o), I = b.r ? b.m * b.r * b.r * .45 : b.m * (b.w * b.w + b.h * b.h) / 12; b.im = b.m ? 1 / b.m : 0; b.ii = b.m ? 1 / I : 0; b.id = ids++; b.R = b.r || Math.hypot(b.w, b.h) / 2; L.push(b); return b; },
+    /* a fixed thing comes loose */ free(b, m) { b.m = m; b.im = 1 / m; b.ii = 1 / (b.r ? m * b.r * b.r * .45 : m * (b.w * b.w + b.h * b.h) / 12); b.awake = 1; b.still = 0; b.px = null; },
     cut(b) { const i = L.indexOf(b); if (i >= 0) L.splice(i, 1); for (const o of L) if (Math.hypot(o.x - b.x, o.y - b.y) < o.R + b.R + .3) o.awake = 1, o.still = 0; },
     shove(x, y, reach, v) { for (const b of L) { const dx = b.x - x, dy = b.y + .4 - y, d = Math.hypot(dx, dy); if (d > reach || !b.im || b.pal) continue; const k = v * (1 - d / reach) / Math.max(1, Math.sqrt(b.m)); b.awake = 1; b.still = 0; b.vx += dx / (d || 1) * k; b.vy += Math.abs(dy / (d || 1)) * k + k * .4; b.va += (Math.random() - .5) * k; } },
     step(dt) {
@@ -30,7 +31,7 @@ export const world = () => {
       /* a sleeping thing counts as solid ground */ const im = b => b.awake ? b.im : 0, ii = b => b.awake ? b.ii : 0, push = (c, px, py) => { const { a, b } = c; a.vx -= px * im(a); a.vy -= py * im(a); a.va -= (c.ax * py - c.ay * px) * ii(a); b.vx += px * im(b); b.vy += py * im(b); b.va += (c.bx * py - c.by * px) * ii(b); };
       for (const c of C) push(c, c.nx * c.jn + -c.ny * c.jt, c.ny * c.jn + c.nx * c.jt);
       for (let q = 0; q < 12; q++) for (const c of C) { const { a, b } = c, rx = () => (b.vx - b.va * c.by) - (a.vx - a.va * c.ay), ry = () => (b.vy + b.va * c.bx) - (a.vy + a.va * c.ax); let vt = rx() * -c.ny + ry() * c.nx, j = -vt * c.mt, mx = c.fr * c.jn, o = c.jt; c.jt = Math.max(-mx, Math.min(mx, o + j)); j = c.jt - o; push(c, -c.ny * j, c.nx * j); const vn = rx() * c.nx + ry() * c.ny; j = (-vn + c.bias) * c.mn; o = c.jn; c.jn = Math.max(0, o + j); j = c.jn - o; push(c, c.nx * j, c.ny * j); }
-      mem = next; for (const b of L) if (b.awake && b.im) { b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; if (b.r) b.va *= 1 - .9 * dt; const E = b.vx * b.vx + b.vy * b.vy + b.va * b.va * .3; if (E < .02) { b.still += dt; if (b.still > .6 && !b.pal) { b.awake = 0; b.vx = b.vy = b.va = 0; } } else b.still = 0; }
+      mem = next; for (const b of L) if (b.awake && b.im) { b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; if (b.r) b.va *= 1 - (b.pal ? .9 : 2) * dt; const E = b.vx * b.vx + b.vy * b.vy + b.va * b.va * .3; if (E < .02) { b.still += dt; if (b.still > .6 && !b.pal) { b.awake = 0; b.vx = b.vy = b.va = 0; } } else b.still = 0; /* whatever sleeps on or against a thing that has moved wakes up, so that nothing hangs in the air */ if (b.px == null) { b.px = b.x; b.py = b.y; b.pa = b.a; } if (Math.abs(b.x - b.px) + Math.abs(b.y - b.py) + Math.abs(b.a - b.pa) * b.R > .06) { b.px = b.x; b.py = b.y; b.pa = b.a; if (!b.pal && !b.egg) for (const o of L) if (!o.awake && o.im && o.y > b.y - b.R && Math.hypot(o.x - b.x, o.y - b.y) < o.R + b.R + .05) { o.awake = 1; o.still = 0; } } }
     },
   }; return W;
 };
