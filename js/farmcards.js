@@ -1,4 +1,4 @@
-/* THE ANIMAL CARDS of the Truck Pull Catapult (ev_cata.js): simple animals are always in your hand, SUPER ones are earned, one card = one launch.
+/* THE ANIMAL CARDS of the Truck Pull Catapult (ev_cata.js): every animal but the armadillo is won; simple ones stay for good, of the SUPER ones one card = one launch.
    const A = album(k => a fresh animal); A.pic(k) = its photo (made once, then kept for good); A.card(k, { name, n, ico, cls, i, of }) = the html of one card; draw(owned) = which super card you win: the one you have the fewest of */
 import { studio } from './cardart.js';
 export const SUPER = ['cow', 'hens', 'hog', 'moose'], isSuper = k => SUPER.includes(k);
