@@ -79,7 +79,7 @@ export function stands(b, w = 12, rows = 4) { for (let i = 0; i < rows; i++) { b
 
 /* a crowd: seats [x, y, z, turn], given to the eight looks; jump(t, e) makes them bounce, e how excited */
 export function crowd(scene, seats, o = {}) {
-  if (R.on) return folks(scene, seats, o);
+  if (R.on && !o.plain) return folks(scene, seats, o);
   const G = folkGeo(), r = dice(o.seed || 9), P = o.pose || 'cheer', sets = G.map(() => []); seats.forEach((s, i) => sets[(r() * G.length) | 0].push(s)); const M = [], m4 = new T.Matrix4(), q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
   sets.forEach((l, i) => { if (!l.length) return; const pk = l.map(() => r() < .45 ? 0 : 1); for (const k of [0, 1]) { const a = l.filter((_, j) => pk[j] === k); if (!a.length) continue; const m = many(G[i][k ? (o.sit ? 'sit' : 'stand') : P], a, { cast: !!o.cast }); m.userData = { a, ph: a.map(() => r() * 9), sit: k && o.sit }; scene.add(m); M.push(m); } });
   let n = 0; return { jump(t, e = .2) { n++; M.forEach((m, j) => { if ((n + j) % 2) return; const u = m.userData; u.a.forEach((s, i) => { const w = Math.max(0, Math.sin(t * (6 + e * 4) + u.ph[i])) * e * (u.sit ? .12 : .4); q.setFromAxisAngle(Y, (s[3] || 0) + Math.sin(t * 2 + u.ph[i]) * .12); m4.compose(v.set(s[0], s[1] + w, s[2]), q, one); m.setMatrixAt(i, m4); }); m.instanceMatrix.needsUpdate = true; }); } };
