@@ -303,5 +303,7 @@ body.gz:not(.tall):has(.gzm) #pop{top:30%;right:22%}
 .tall .gzm.low,.gzm.low{left:50%}.gzm.low{top:calc(100% - var(--u)*76);width:calc(var(--u)*128)}.touch .gzm.low{top:calc(100% - var(--u)*76);width:calc(var(--u)*112)}.tall .gzm.low{top:calc(100% - var(--u)*104);width:calc(var(--u)*168)}
 .gz:has(.low) #hm{left:50%;top:calc(var(--u)*30)}.gz.tall:has(.low) #hm{top:auto;bottom:calc(var(--u)*146)}
 #pads .keys.wide3{gap:calc(var(--u)*30)}
-.gz:has(.f-wheel) #hm{top:calc(var(--u)*152)}.gz.tall:has(.f-wheel) #hm{top:calc(var(--u)*162)}.gz.tall:has(.f-tube:not(.lf)) #hm{left:42%;top:calc(var(--u)*40)}
+.gz:has(.f-wheel) #hm{top:calc(var(--u)*152)}.gz.tall:has(.f-wheel) #hm{top:calc(var(--u)*156)}.gz.tall:has(.f-tube:not(.lf)) #hm{left:42%;top:calc(var(--u)*40)}
 .gz.touch:not(.tall) #pads button[data-k=a]{min-width:calc(var(--u)*66);height:calc(var(--u)*42)}
+.gz.tall #pop{font-size:calc(var(--u)*15.5)}
+.touch:has(.chew) #pads button[data-k=l]{background:#4de1ff;color:#141a3c}.touch:has(.chew) #pads button[data-k=d]{background:#ffd23f;color:#141a3c}.touch:has(.chew) #pads button[data-k=r]{background:#7dda5a;color:#141a3c}.touch:has(.chew) #pads button{min-width:calc(var(--u)*56);border-color:#141a3c}.touch:has(.chew) #pads button.on{background:#fff}
