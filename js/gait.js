@@ -41,3 +41,5 @@ export const gait = (id, col) => {
       box.style.transform = `translateX(-50%) rotate(${(Math.sin(bp * Math.PI) * wild * 1.3).toFixed(2)}deg) scale(${(1 + wild * .07 + pop * .035).toFixed(3)})`; if (w !== l1) { w1.textContent = l1 = w; w1.className = 'gw' + (sulk ? ' no' : on || full ? ' hot' : g > .8 ? ' yes' : ''); } if (s !== l2) w2.textContent = l2 = s; },
     gone() { box.remove(); } };
 };
+
+/* a face with eyes for the hub of a meter */ export const face2 = id => { const F = FACE[id]; return `<g transform="scale(1.35)">${F.s}${[-1, 1].map(q => `<circle cx="${q * F.e[0]}" cy="${F.e[1]}" r="${F.e[2]}" fill="#fff" stroke="#141a3c" stroke-width="1.5"/><circle cx="${q * F.e[0]}" cy="${F.e[1] + 1}" r="2.4" fill="#141a3c"/>`).join('')}</g>`; };

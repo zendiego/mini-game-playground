@@ -311,3 +311,8 @@ body.gz:not(.tall):has(.gzm) #pop{top:30%;right:22%}
 .tall .gzm.sm{width:calc(var(--u)*76);left:78%;top:calc(var(--u)*74)}.gz.tall:has(.gzm.sm) #hm{left:78%;width:calc(var(--u)*90);top:calc(var(--u)*120)}.gz.tall:has(.gzm.rt) #hm{left:73%;width:calc(var(--u)*100);top:calc(var(--u)*138)}
 .gz.touch #pads button:nth-last-child(n+5):first-child,.gz.touch #pads button:nth-last-child(n+5):first-child~button{font-size:calc(var(--u)*7)}
 .gz.touch:has(.trk) #pads button[data-k=u]{background:#4de1ff;color:#141a3c;border-color:#141a3c}.gz.touch:has(.trk) #pads button[data-k=d]{background:#ff9a4a;color:#141a3c;border-color:#141a3c}.gz.touch:has(.trk) #pads button.on{background:var(--lime)}
+
+/* small ones in a corner: crn upper right, bl and br at the bottom */
+.gzm.crn{width:calc(var(--u)*78);left:calc(100% - var(--u)*46);top:calc(var(--u)*66)}.tall .gzm.crn{width:calc(var(--u)*76);left:78%;top:calc(var(--u)*74)}
+.gzm.bl,.gzm.br{width:calc(var(--u)*82);left:calc(var(--u)*48);top:calc(100% - var(--u)*50)}.gzm.br{left:calc(100% - var(--u)*62)}
+.tall .gzm.bl{width:calc(var(--u)*84);left:24%;top:calc(100% - var(--u)*48)}.tall .gzm.br{width:calc(var(--u)*84);left:71%;top:calc(100% - var(--u)*48)}
