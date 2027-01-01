@@ -1,5 +1,5 @@
 /* BARNYARD HIGH JUMP: run up its own way, stop on the mat, load the legs, set the angle. Weight counts. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch, ad } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js'; import { portrait } from './zoo.js'; import { FACE } from './gait.js';

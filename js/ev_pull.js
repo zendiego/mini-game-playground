@@ -1,6 +1,6 @@
 /* TAILGATE TRUCK PULL: a monster truck, a mud track, and a barbecue on the sled that has to stay on it.
    The wheels turn at w, the truck goes at v. The tires pull best when they turn a little faster than the truck goes (slip about 2): that is the green on the dial. Less = she bogs down. More = she spins, digs and throws mud. The gas is one key, held and let go. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

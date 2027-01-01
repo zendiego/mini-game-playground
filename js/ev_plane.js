@@ -1,5 +1,5 @@
 /* BARNSTORMIN': one old biplane, nine open barns, eight sick fields, half a tank of dust, no permission. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim, own } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

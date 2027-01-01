@@ -1,5 +1,5 @@
 /* SPITTIN' DISTANCE: fill the cheeks, wait for the head, let it go. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

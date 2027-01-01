@@ -1,5 +1,5 @@
 /* POTATO SACK DASH: one button. Hold it for length, a circle on the grass shows where that lands you, let go to jump. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, held } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

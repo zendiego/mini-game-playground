@@ -1,6 +1,6 @@
 /* SLAP, SPIT & STARE: eight faces across one barrel. Every animal has its own way of settling things; the last one is a person, and that one is a slap.
    A contest = { kind, name, how, cam, go(), step(dt), press(), rel(), side(k), ring(), cue(), bot(dt) }. win(k) / lose(k) push the needle; at either end, or when the time is up, it is over. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held } from './core.js';
 import { person, POSE, grown } from './people.js';
 import * as P from './props.js';

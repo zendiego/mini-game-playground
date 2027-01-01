@@ -1,7 +1,7 @@
 /* BARN FLOOR BREAKDOWN: draw a square of chalk around the wallflowers. Close it, and they are in the train.
    In the way: drunks who lurch, a dog who wants your britches, a loose pig. Circle any of those and it pays.
    Animals run inside a rainbow ring and steal: whoever they touch joins THEIR chain (q.crew, st 'stolen'), and out of your train it takes up to four at a time. Circle the animal and you get the whole chain. */
-import { T, make, clamp, lerp, TAU, ease } from './geo.js';
+import { T, clamp, lerp, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim, touch } from './core.js';
 import { person, doll, POSE, FOLK, run, reach } from './people.js';
 import { boom, gab, sweep } from './comic.js';

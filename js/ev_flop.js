@@ -1,5 +1,5 @@
 /* SWIMMIN' HOLE BELLY FLOP: let go of the rope, tuck to spin, land flat. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, held } from './core.js';
 import { person, POSE, who } from './people.js';
 import * as P from './props.js';

@@ -1,6 +1,6 @@
 /* DUELING BANJOS: one long tune that never stops, on four strings; A S D F lie in a row the same way, and on a phone you tap the strings themselves.
    The other one plays a lick, then the same lick is yours. Every note of it sounds: the gray ones play themselves, the colored ones are up to you, and every round there are more of those. */
-import { T, make, clamp, lerp, TAU } from './geo.js';
+import { T, clamp, lerp, TAU } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, own, touch, cap, spot, down, up } from './core.js';
 import { $ } from './ui.js';
 import { person, reach } from './people.js';

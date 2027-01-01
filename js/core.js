@@ -1,4 +1,5 @@
 /* The stage: one renderer, one camera, one sun; and the buttons. */
+import { now } from './theme.js';
 import { T, clamp, lerp } from './geo.js'; import { win } from './screen.js';
 
 export const touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -10,6 +11,7 @@ export const view = { w: 1, h: 1, tall: false, fov: 45, u: 3, q: 1 };
 
 /* a new empty scene with the light of Grand Farto: .68 all round, .38 from the sun, a little more from above */
 export function stage(o = {}) {
+  const w = now.w; if (w) o = { ...o, sky: o.dusk ? w.dusk[1] : w.sky[1], fog: o.dusk ? w.fogD : w.fog };
   const s = new T.Scene(), dusk = o.dusk;
   s.background = new T.Color(o.sky || '#7cc4f2'); s.fog = new T.Fog(o.fog || '#bfe2f5', o.near || 90, o.far || 620);
   const a = new T.HemisphereLight('#ffffff', dusk ? '#8a80b8' : '#dfe6ff', (dusk ? .62 : .72) * Math.PI); if (dusk) a.color.set('#d4c4f0'); s.add(a);

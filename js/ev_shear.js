@@ -1,5 +1,5 @@
 /* BAA BAA BARBER: a picture of a haircut, a sheep with far too much wool, and an hourglass. Cut away whatever is not in the picture. Wool does not go back on. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, aim, touch, own } from './core.js';
 import { mood } from './mood.js';
 import { person, POSE, reach } from './people.js';

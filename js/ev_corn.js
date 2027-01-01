@@ -1,5 +1,5 @@
 /* THE GREAT CORN GRAB: six tractors, one field. Most corn wins, not first home. */
-import { T, make, many, clamp, lerp, sign, TAU, dice, mix } from './geo.js';
+import { T, many, clamp, lerp, sign, TAU, dice, mix } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

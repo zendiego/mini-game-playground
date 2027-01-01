@@ -1,6 +1,6 @@
 /* LOSE A TOOTH: two good smiles in one ring, and they take turns. The other one winds up and freezes; you read the pose and pick a move, then a punch. A good read opens up bigger punches.
    You win when the other one is all gums. The real ones are in a jar at home. */
-import { T, make, clamp, lerp, sign, TAU, ease, mix, dice } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease, mix, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch, cap, held, own as own2 } from './core.js';
 import { person, POSE, grown, reach, hat, glasses } from './people.js';
 import * as P from './props.js';

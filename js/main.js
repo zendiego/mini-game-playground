@@ -2,7 +2,7 @@
 import { stage, drop, size, look, draw, listen, pads, view, cam, held, touch, aside } from './core.js';
 import { CAST, who } from './people.js'; import { GAMES } from './cast_more.js';
 import { clamp } from './geo.js';
-import { wear, list as worlds, pick as worn, choose } from './theme.js'; import './th_space.js'; import './th_cyber.js'; import './th_fantasy.js';
+import { wear, list as worlds, pick as worn, choose } from './theme.js'; import './th_space.js'; import './th_cyber.js'; import './th_fantasy.js'; import './worlds.js';
 import { awake, state as awakeBy } from './awake.js';
 import { calm } from './rowdy.js';
 import { hud, screen, clear, uiKeys, buckle, MED, $, esc, keyed } from './ui.js';
@@ -50,7 +50,7 @@ function cast(list, tab, pick) { /* one tab per game they come from (GAMES in ca
 }
 function events() {
   goHome(); home.mode = 'title'; home.cast([]);
-  screen(`<div class="scr shade" id="evs"><h2>PICK A GAME</h2><div id="evg">${EVENTS.map((e, i) => { const b = SAVE.best[e.id]; return `<button class="ev" data-k="${e.id}" ${i ? '' : 'data-first'}><img src="${img('e', e.id)}" alt=""><div>${worlds(e).length > 1 ? `<em class="evt">${worlds(e).length} THEMES</em>` : ''}<strong>${e.name}</strong><small>${b ? `<i>${e.fmt(b.v)}</i>` : ''}</small></div></button>`; }).join('')}</div><button class="alt" data-k="back" data-s="back">BACK</button></div>`,
+  screen(`<div class="scr shade" id="evs"><h2>PICK A GAME</h2><div id="evg">${EVENTS.map((e, i) => { const b = SAVE.best[e.id]; return `<button class="ev" data-k="${e.id}" ${i ? '' : 'data-first'}><img src="${img('e', e.id)}" alt=""><div><strong>${e.name}</strong><small>${b ? `<i>${e.fmt(b.v)}</i>` : ''}</small></div></button>`; }).join('')}</div><button class="alt" data-k="back" data-s="back">BACK</button></div>`,
     k => { if (k === 'back') return cast(null); const e = EVENTS.find(e => e.id === k); if (e) { run = { list: [e], i: 0, pts: {}, foes: foes(), one: true }; begin(); } });
 }
 const openLab = () => { goHome(); home.mode = 'title'; home.cast([]); lab(EVENTS, { back: title, play: e => { run = { list: [e], i: 0, pts: {}, foes: foes(), one: true }; begin(); } }); };

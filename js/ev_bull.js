@@ -1,5 +1,5 @@
 /* MECHANICAL BULL: keep yourself level while he goes mad. Then show off: stand up, hang off him, stand on your head. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js'; import { mug } from './gizmo.js';

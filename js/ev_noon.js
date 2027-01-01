@@ -1,6 +1,6 @@
 /* HIGH NOON: a shooting gallery in a western town. The camera picks somebody, zooms in hard, and they pull something out: a jam pistol, or a pie. You have about a second.
    One key: shoot. Not shooting is the other answer. Six incidents (ACTS), each with its own wanted poster, which says who has it coming. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, cam, jolt, spot } from './core.js';
 import { person, doll, POSE, FOLK, run, grown } from './people.js';
 import * as P from './props.js';

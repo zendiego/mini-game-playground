@@ -1,5 +1,5 @@
 /* BATHTUB CREEK SLALOM: a clawfoot tub, a skillet in each hand, one stroke per press, and eighteen gates. */
-import { T, make, many, clamp, lerp, sign, TAU, ease, dice } from './geo.js';
+import { T, many, clamp, lerp, sign, TAU, ease, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* TRAILER BACKIN': put the boat where the boat goes, backwards, while everybody watches. */
-import { T, make, clamp, lerp, sign, ease, mix } from './geo.js';
+import { T, clamp, lerp, sign, ease, mix } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch, cap } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

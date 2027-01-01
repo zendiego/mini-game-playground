@@ -1,5 +1,5 @@
 /* SKILLET CURLING: cast iron, wet linoleum, two brooms. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* FLAPJACK DIVIN': the pancakes are the athletes. You are the pool. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch } from './core.js';
 import { person, POSE, reach } from './people.js';
 import * as P from './props.js';

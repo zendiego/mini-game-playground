@@ -1,5 +1,5 @@
 /* COW PIE DISCUS: the three-click bar. Start, power, line. */
-import { T, make, clamp, lerp, sign, TAU, ease, dice } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch } from './core.js';
 import { person, POSE, who } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* CHICKEN CHOPPIN': cartoon rules. The head comes off, the hen is furious, the head goes back on. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch } from './core.js';
 import { person, POSE, run as stride, grown } from './people.js';
 import * as P from './props.js';

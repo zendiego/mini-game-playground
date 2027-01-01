@@ -1,5 +1,5 @@
 /* BUBBLE GUM: a set of wind-up teeth to chew with, a pair of lungs to blow with, and a bubble with feelings. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, touch, own } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

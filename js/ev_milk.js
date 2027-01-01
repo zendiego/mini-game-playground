@@ -1,6 +1,6 @@
 /* MILK HOUSE HURDLIN': ten liters of milk, one long aisle, and everybody you know sits along it with nothing better to do than stick a leg out.
    No leg: just run. A leg at belt height: slide under. A leg along the floor: jump. Every mistake spills. What is left at the end is the score. */
-import { T, make, clamp, lerp, sign, TAU, ease, many, melt } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease, many, melt } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot } from './core.js';
 import { person, doll, POSE, FOLK, run, reach, grown } from './people.js';
 import * as P from './props.js';

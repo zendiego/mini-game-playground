@@ -1,5 +1,5 @@
 /* THE BARNYARD RELAY: eight animals and one ear of corn between them. Each one travels its own way (WAY below), moves like itself (runners.js) and has its own meter (zoo.js). */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, held, spot, touch, ad, cap } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

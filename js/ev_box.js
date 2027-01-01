@@ -1,5 +1,5 @@
 /* BACKYARD BOXING: Lose a Tooth without the turns. Same ring, same fighters, same teeth, same power-ups, all of it live. The fight is in ev_tooth.js: fight(G, rt), the real-time part is live() there. */
-import { make, TAU } from './geo.js';
+import { TAU } from './geo.js'; import { make } from './worlds.js';
 import { fight } from './ev_tooth.js';
 import { PROP } from './toothpow.js';
 import { tooter } from './sound.js';

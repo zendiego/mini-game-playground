@@ -1,7 +1,7 @@
 /* BARNYARD BADMINTON: nobody could find the shuttlecock.
    Hold SPACE = power, let go = the hit: near the green spot on the racket meter. The arrows push the shot left or right, the longer the farther.
    You run by yourself: up front, middle, back. Good hits fill the jar; full = double tap SPACE, and the next good hit is that character's own power-up (birdpow.js). */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch } from './core.js';
 import { person, POSE, run, grown } from './people.js';
 import { boom, sweep } from './comic.js';

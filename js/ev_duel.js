@@ -1,5 +1,5 @@
 /* PISTOL DUEL: high noon, main street, six chambers of huckleberry jam. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt } from './core.js';
 import { person, POSE, grown } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* ANYTHING BUT A HORSE: show jumping. Pick your animal, then live with it. */
-import { T, make, clamp, lerp, sign, TAU } from './geo.js';
+import { T, clamp, lerp, sign, TAU } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* THE MULLET MAKEOVER: three heads of perfectly normal hair. Not for long. */
-import { T, make, clamp, lerp, sign, TAU, mix, dice } from './geo.js';
+import { T, clamp, lerp, sign, TAU, mix, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim, touch } from './core.js';
 import { person, POSE, reach } from './people.js';
 import * as P from './props.js';

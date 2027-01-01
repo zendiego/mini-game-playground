@@ -1,5 +1,5 @@
 /* PUMPKIN TOSS: too heavy to throw. So you rock it, and rock it, and hope. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, touch } from './core.js';
 import { person, POSE, reach } from './people.js';
 import * as P from './props.js';

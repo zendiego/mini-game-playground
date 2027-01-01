@@ -1,5 +1,5 @@
 /* HOT DOG EATIN': dunk, bite, swallow. And when the hiccup comes, hands off. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, own, touch } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js'; import { mug } from './gizmo.js';

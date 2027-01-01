@@ -1,5 +1,5 @@
 /* MECHANICAL HOG: stay in the middle. Wave your hat if you think you're somebody. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js'; import { mug } from './gizmo.js';

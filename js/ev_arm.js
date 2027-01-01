@@ -1,5 +1,5 @@
 /* ARM WRESTLIN': mash, and when they try something sneaky, try something sneakier. */
-import { T, make, clamp, lerp, TAU } from './geo.js';
+import { T, clamp, lerp, TAU } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, own, spot } from './core.js';
 import { person, reach } from './people.js';
 import * as P from './props.js';

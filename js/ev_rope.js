@@ -1,5 +1,5 @@
 /* CATTLE ROPIN': one horse, one rope, and calves with other plans. */
-import { T, make, clamp, lerp, sign, TAU, ease, dice } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

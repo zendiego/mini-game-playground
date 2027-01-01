@@ -1,5 +1,5 @@
 /* EGG ROLL: start with an ostrich egg. Finish with most of the county. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim } from './core.js';
 import { person, POSE, run } from './people.js';
 import * as P from './props.js';

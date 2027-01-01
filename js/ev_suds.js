@@ -1,5 +1,5 @@
 /* SUDS AND GRUB: four bars, one apron. Slide it, catch it, do not run out of glass. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, aim, own } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

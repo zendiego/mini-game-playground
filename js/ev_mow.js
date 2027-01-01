@@ -1,5 +1,5 @@
 /* MOWER GRAND PRIX: a back road, six lawn mowers and livestock with no road sense. */
-import { T, B, make, many, clamp, lerp, sign, TAU, ease, dice, mix, MAT, melt } from './geo.js';
+import { T, B, many, clamp, lerp, sign, TAU, ease, dice, mix, MAT, melt } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

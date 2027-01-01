@@ -1,6 +1,6 @@
 /* HURLIN' OUTHOUSE: eight people on eight toilets on one spinning wheel, and everybody has eaten. What you throw does not go straight: the spin bends it (Coriolis, and he was not even from here).
    Hold SPACE: the arc grows and shrinks. Let go when it lands on somebody. A paper roll blinds, a cow pie sticks, three hits and they get flushed. When your tummy is full, W. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, held } from './core.js';
 import { person, doll, POSE, FOLK, grown } from './people.js';
 import * as P from './props.js';

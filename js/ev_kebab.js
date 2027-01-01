@@ -1,5 +1,5 @@
 /* KEBAB FENCIN': stick it, stack it, do not stick the skunk. */
-import { T, make, clamp, lerp, sign, TAU, mix } from './geo.js';
+import { T, clamp, lerp, sign, TAU, mix } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim } from './core.js';
 import { person, POSE, reach } from './people.js';
 import * as P from './props.js';

@@ -1,5 +1,5 @@
 /* CORN STALK THROW: husk it clean, then let it fly. A clean ear has better manners in the air. */
-import { T, make, many, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, many, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, ad } from './core.js';
 import { person, POSE, run } from './people.js';
 import * as P from './props.js';

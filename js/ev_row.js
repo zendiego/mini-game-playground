@@ -1,5 +1,5 @@
 /* THE JUNKYARD REGATTA: a rake, and whatever was lying out back. Hold to pull, let go at the end of the stroke. */
-import { T, make, clamp, lerp, sign, TAU, mix } from './geo.js';
+import { T, clamp, lerp, sign, TAU, mix } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch, cap } from './core.js';
 import { person, POSE, reach } from './people.js';
 import * as P from './props.js';

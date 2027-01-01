@@ -1,5 +1,5 @@
 /* MUDDIN' FISHIN': the catfish are jumping, and the net is a truck. */
-import { T, make, many, clamp, lerp, sign, TAU, ease, dice } from './geo.js';
+import { T, many, clamp, lerp, sign, TAU, ease, dice } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

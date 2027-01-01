@@ -1,5 +1,5 @@
 /* DUCK HUNTIN': two ducks, three plungers and a hound with opinions. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, aim, held, touch } from './core.js';
 import { person, POSE } from './people.js';
 import * as P from './props.js';

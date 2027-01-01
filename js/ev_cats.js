@@ -1,5 +1,5 @@
 /* CAT RUSTLIN': move when she looks away. Stand still and you are a bush. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, aim } from './core.js';
 import { person, POSE, run } from './people.js';
 import * as P from './props.js';

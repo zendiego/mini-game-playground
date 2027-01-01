@@ -1,5 +1,5 @@
 /* GREASED HOG DASH: left foot, right foot, then dive into the wallow. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, touch } from './core.js';
 import { person, run, POSE } from './people.js';
 import * as P from './props.js'; import { hogface } from './gizmo.js';

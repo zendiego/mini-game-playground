@@ -1,6 +1,6 @@
 /* SILO SCRAMBLE: up the outside of a silo, left hand, right hand, while the animals who live in it throw their things at you out of the windows. In the spirit of the great building climbing games.
 The silo turns under you: 24 ladders all the way around, and a maze of them (silomaze.js). An open window blocks its ladder; what comes out of it falls down the lane that lights up red. Move over, or keep both hands still and take it (small things only). Everything on the silo sits in `cyl`; at() = a spot on it, wat() = the same spot in the world. */
-import { T, B, make, many, clamp, lerp, sign, TAU, ease, dice, mix } from './geo.js';
+import { T, B, many, clamp, lerp, sign, TAU, ease, dice, mix } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, spot, touch, cap, own } from './core.js';
 import { person, POSE, grown } from './people.js';
 import * as P from './props.js';

@@ -1,7 +1,7 @@
 /* BARN VAULT: six animals, six things to get over. Each one runs up its own way (WAY, meters from zoo.js, bodies from runners.js);
    then all of them do the same three things: plant in the gold, hold, let go when straight up. The goose may flap as well, and the snake is his own pole.
    Everybody gets one go and all the heights are added up. x = where the nose is. */
-import { T, make, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, touch, cap, held, ad } from './core.js';
 import { person, POSE } from './people.js';
 import { boom, sweep } from './comic.js';

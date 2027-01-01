@@ -1,5 +1,5 @@
 /* COW PIE LONG JUMP: the runway is a pasture. Hop what the cows left, then jump for real. */
-import { T, make, many, clamp, lerp, sign, TAU, ease } from './geo.js';
+import { T, many, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
 import { stage, look, view, jolt, held, spot, touch, ad } from './core.js';
 import { person, POSE, run } from './people.js';
 import * as P from './props.js';
