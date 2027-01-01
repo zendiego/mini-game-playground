@@ -2,7 +2,7 @@
 
 A collection of 39 small comedy games set in a farm valley called Possum Hollow, for phone or computer.
 
-Play: https://zendiego.github.io/redneck-olympiad/
+Play: https://zendiego.github.io/mini-game-playground/
 
 Plain ES modules and three.js, no build step. To run a copy, open this folder through any web server.
 
