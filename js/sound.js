@@ -8,6 +8,7 @@ export function wake() {
   const c = ac.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; out = ac.createGain(); out.gain.value = muted ? 0 : .9; out.connect(c); c.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .5; mus.connect(out); sfxBus = ac.createGain(); sfxBus.gain.value = .85; sfxBus.connect(out);
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; if (want) play(want);
 }
+/* the browser keeps the sound shut until a click or a key; a controller does not always count */ export const asleep = () => !muted && (!ac || ac.state !== 'running');
 export function mute(v) { muted = v == null ? !muted : v; if (out) out.gain.setTargetAtTime(muted ? 0 : .9, ac.currentTime, .03); try { localStorage.setItem('holler.mute', muted ? '1' : '0'); } catch (e) { } return muted; }
 document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 /* a plucked string, worked out once for each note */

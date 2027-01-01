@@ -1,5 +1,6 @@
 /* What is written over the picture: panels, bars, words that pop up. */
-import { touch, view, down, up, held, feel, letters, KEY, cap } from './core.js';
+import { touch, view, down, up, held, feel, letters, KEY, cap, word, button, named } from './core.js';
+import { pad, skin, ink, gl, drawn, line } from './pad.js';
 import { tx } from './theme.js'; import { sfx, heard } from './sound.js';
 import { gizmo, gizstep, gizclear } from './gizmo.js'; import { R, tell, rowdy } from './rowdy.js'; heard.f = tell;
 export const $ = id => document.getElementById(id);
@@ -12,36 +13,43 @@ export const buckle = k => { const [a, b] = { gold: ['#ffd23f', '#c98a1e'], silv
 export const MED = ['gold', 'silver', 'bronze'];
 
 /* a screen made of html; buttons carry data-k; arrows and enter walk through them */
-let cb = null, sel = -1;
+let cb = null, sel = -1, born = 0;
 export function screen(html, f, o = {}) {
-  ui.innerHTML = tx(html); cb = f; sel = -1; const L = btns(); L.forEach((b, i) => { b.onclick = () => { if (b.classList.contains('lock')) { sfx('bad'); } else sfx(b.dataset.s || 'pick'); f && f(b.dataset.k, b); }; });
-  if (!touch && !o.nosel) { const i = Math.max(0, L.findIndex(b => b.dataset.first != null)); mark(i); }
+  ui.innerHTML = tx(html); cb = f; sel = -1; born = performance.now(); const L = btns(); L.forEach((b, i) => { b.onclick = () => { if (b.classList.contains('lock')) { sfx('bad'); } else sfx(b.dataset.s || 'pick'); f && f(b.dataset.k, b); }; });
+  if ((!touch || pad.on) && !o.nosel) pickFirst();
 }
-const btns = () => [...ui.querySelectorAll('button')];
+const btns = () => [...ui.querySelectorAll('button')], pickFirst = () => mark(Math.max(0, btns().findIndex(b => b.dataset.first != null)));
 function mark(i) { const L = btns(); L.forEach(b => b.classList.remove('sel')); sel = i; if (L[i]) { L[i].classList.add('sel'); if (L[i].scrollIntoView) L[i].scrollIntoView({ block: 'nearest' }); if (L[i].dataset.hover) cb && cb('hover', L[i]); } }
-export const uiKeys = { down(k) { const L = btns(); if (!L.length) return; if (sel < 0 || !L[sel]) return mark(0); if (k === 'a') { L[sel].dataset.key = 1; L[sel].click(); return; } if (k === 'esc' || k === 'b') { const b = L.find(b => b.dataset.k === 'back'); return b && b.click(); }
+export const uiKeys = { menu: true, /* a controller's right stick rolls whatever is too long for the screen */ roll(v) { const e = [...ui.querySelectorAll('*')].find(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)); if (e) e.scrollTop += v * innerHeight * 1.5; },
+  down(k) { const L = btns(); if (!L.length) return;
+    /* only a controller says these: back, start, the tabs, anybody. Right after a game the thumb is still hammering A, that is not a choice */ if (pad.on) { if (k === 'a' && performance.now() - born < 450 && ui.querySelector('.res')) return; const go = f => { const b = L.find(f); if (b) b.click(); }; if (k === 'back') return go(b => b.dataset.k === 'back' || b.dataset.b != null); if (k === 'start') return go(b => b.dataset.go != null); if (k === 'any') return go(b => b.dataset.k === 'any'); if (k === 'tl' || k === 'tr') { const T = L.filter(b => /^(g_|s:|th:)/.test(b.dataset.k) && !b.closest('.thb')), i = T.findIndex(b => b.classList.contains('on')); if (T.length > 1) T[(i + (k === 'tl' ? -1 : 1) + T.length) % T.length].click(); return; } }
+    if (k === 'mute') return; if (sel < 0 || !L[sel]) return pickFirst(); if (k === 'a') { L[sel].dataset.key = 1; L[sel].click(); return; } if (k === 'esc' || k === 'b') { const b = L.find(b => b.dataset.k === 'back'); return b && b.click(); }
     const A = L[sel].getBoundingClientRect(), d = { l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1] }[k]; if (!d) return; let best = -1, bd = 1e9; L.forEach((b, i) => { if (i === sel) return; const R = b.getBoundingClientRect(), x = R.x + R.width / 2 - A.x - A.width / 2, y = R.y + R.height / 2 - A.y - A.height / 2, f = x * d[0] + y * d[1], s = Math.abs(x * d[1]) + Math.abs(y * d[0]); if (f > 4 && f + s * 2.2 < bd) { bd = f + s * 2.2; best = i; } }); if (best >= 0) { sfx('tick'); mark(best); } } };
 export const clear = () => { ui.innerHTML = ''; cb = null; };
 
 /* ---- while an event runs ---- */
-let popT = 0, capT = 0, bars = [], caps = [], cued = '', ring = null, dot = null, said = '';
+let now = null, popT = 0, capT = 0, bars = [], caps = [], cued = '', ring = null, dot = null, said = '';
 /* ---- every press shows ----
    Keys on the screen go down with the real ones, and blink green or red when the event says "good" or "bad" to that very press. */
 const FACE = { LEFT: ['ArrowLeft', '\u25C0'], RIGHT: ['ArrowRight', '\u25B6'], UP: ['ArrowUp', '\u25B2'], DOWN: ['ArrowDown', '\u25BC'], SPACE: ['Space', 'SPACE', 'wide'], MOUSE: ['', '<svg viewBox="0 0 12 18"><rect x="1" y="1" width="10" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'] };
-const face = n => { const f = FACE[n] || ['Key' + n, cap('Key' + n)]; return `<kbd class="${f[2] || ''}" ${f[0] ? `data-c="${f[0]}"` : 'data-k="m"'}>${f[1]}</kbd>`; };
+/* the same key as a controller's button */ const skinned = (c, k) => `<kbd class="${skin(k)}" data-c="${c}">${ink(k)}</kbd>`;
+const face = n => { if (n === 'STICK') return `<kbd class="gp gl" data-m="l r u d">L</kbd>`; if (/^[1-9]$/.test(n)) return skinned('Digit' + n, button('Digit' + n)); const f = FACE[n] || ['Key' + n, word('Key' + n)], bt = pad.on && f[0] && button(f[0]); if (bt) return skinned(f[0], bt); return `<kbd class="${f[2] || ''}" ${f[0] ? `data-c="${f[0]}"` : 'data-k="m"'}>${f[1]}</kbd>`; };
 /* one bit of the line, 'A, D: RUN' or 'HOLD SPACE: TWIRL': words that are keys become keys. The house layout: letters move you, arrows do the special moves, space is for holding, angles and the main act */
-const WORD = /\b(LEFT|RIGHT|UP|DOWN|SPACE|MOUSE)\b/g, CAP = /\b(LEFT|RIGHT|UP|DOWN|SPACE|MOUSE|[A-Z])\b/g;
+const WORD = /\b(LEFT|RIGHT|UP|DOWN|SPACE|MOUSE|STICK)\b/g, CAP = /\b(LEFT|RIGHT|UP|DOWN|SPACE|MOUSE|STICK|[A-Z1-9])\b/g;
 const group = g => { const [, h, l] = /^([^:]*):?(.*)$/.exec(g.trim()), hand = /HAND/.test(h), src = hand ? l : h.replace(/ARROWS/g, 'LEFT UP DOWN RIGHT').replace(/WASD/g, 'W A S D'), only = l && !src.replace(CAP, '').replace(/\b(OR|HOLD|TAP)\b|[\s,]/g, ''), K = src.match(hand ? /\b[A-Z]\b/g : only ? CAP : WORD); if (!K) return l ? `<span>${/^LET GO/.test(h) ? '<em>LET GO</em>' : h}<b>${l}</b></span>` : `<span><b>${g.trim()}</b></span>`; const q = /^(HOLD|TAP)\b/.exec(h); return `<span>${q ? `<em>${q[1]}</em>` : ''}${K.map(face).join('')}<b>${hand ? h : l}</b></span>`; };
 /* in an event's instructions: {W} is the key in that place on this keyboard, {WASD} all four */
-export const keyed = t => t.replace(/\{([A-Z]+)\}/g, (_, w) => `<b>${[...w].map(c => cap('Key' + c)).join('')}</b>`);
+export const keyed = t => { if (!pad.on) return t.replace(/\{([A-Z]+)\}/g, (_, w) => `<b>${[...w].map(c => word('Key' + c)).join('')}</b>`);
+  const at = c => gl(button(c) || 'A'), on = (a, b) => /^L/.test(button(a)) && /^L/.test(button(b)); if (on('KeyA', 'KeyD')) t = t.replace(/\{A\}(,| and| or) ?\{D\}/g, '[L]'); if (on('KeyW', 'KeyS')) t = t.replace(/\{W\}(,| and| or) ?\{S\}/g, '[L]');
+  return drawn(t.replace(/\{WASD\}/g, '[L]')).replace(/\{([A-Z])\}/g, (_, c) => at('Key' + c)).replace(/\bSPACE\b/g, () => at('Space')).replace(/[\u25C0\u25B6\u25B2\u25BC](?![^<]*<\/u>)/g, c => at({ '\u25C0': 'ArrowLeft', '\u25B6': 'ArrowRight', '\u25B2': 'ArrowUp', '\u25BC': 'ArrowDown' }[c])); };
 const codeOf = c => c.dataset.k || (letters() || {})[c.dataset.c] || KEY[c.dataset.c] || '?';
-const press = (k, on) => { for (const c of caps) if (codeOf(c) === k) c.classList.toggle('on', !!on); };
+const is = (c, k) => c.dataset.m ? c.dataset.m.includes(k) : codeOf(c) === k;
+const press = (k, on) => { for (const c of caps) if (is(c, k)) c.classList.toggle('on', !!on); };
 const verdict = () => { said = ''; heard.id = ''; }, judged = () => said || (/^(perfect|good)$/.test(heard.id) ? 'ok' : /^(bad|ratchet|aww)$/.test(heard.id) ? 'no' : '');
-const flash = (k, c) => { if (!c) return; for (const e of caps) if (codeOf(e) === k) { e.classList.remove('ok', 'no'); void e.offsetWidth; e.classList.add(c); clearTimeout(e._f); e._f = setTimeout(() => e.classList.remove(c), 380); } };
+const flash = (k, c) => { if (!c) return; for (const e of caps) if (is(e, k)) { e.classList.remove('ok', 'no'); void e.offsetWidth; e.classList.add(c); clearTimeout(e._f); e._f = setTimeout(() => e.classList.remove(c), 380); } };
 feel.f = (k, n) => { if (!k) { for (const c of caps) c.classList.remove('on'); return; } if (n === 0) { press(k, 1); verdict(); } else if (n === 2) { press(k, 0); verdict(); } else flash(k, judged()); };
 export const hud = {
   show(v) { $('hud').classList.toggle('hide', !v); document.body.classList.toggle('play', !!v); if (!v) hud.wipe(); },
-  wipe() { gizclear(1); for (const i of ['hl', 'hr', 'ht', 'hbar', 'hs', 'pop', 'floats', 'extra', 'pads']) $(i).innerHTML = ''; $('hm').classList.add('hide'); $('cap').classList.add('hide'); popT = capT = 0; bars = []; caps = []; cued = ''; dot = null; hud._l = hud._r = hud._t = hud._s = ''; },
+  wipe() { now = null; gizclear(1); for (const i of ['hl', 'hr', 'ht', 'hbar', 'hs', 'pop', 'floats', 'extra', 'pads']) $(i).innerHTML = ''; $('hm').classList.add('hide'); $('cap').classList.add('hide'); popT = capT = 0; bars = []; caps = []; cued = ''; dot = null; hud._l = hud._r = hud._t = hud._s = ''; },
   left(l, v, x) { l = tx(l); x = tx(x); const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._l) $('hl').innerHTML = hud._l = h; },
   right(l, v, x) { l = tx(l); v = tx(v); x = tx(x); const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._r) $('hr').innerHTML = hud._r = h; },
   title(t, v, s) { $('hm').classList.remove('hide'); const h = `<div>${t}</div><span>${v || ''}</span>`; if (h !== hud._t) $('ht').innerHTML = hud._t = h; if (s != null && s !== hud._s) $('hs').innerHTML = hud._s = s; }, notitle() { $('hm').classList.add('hide'); },
@@ -54,12 +62,12 @@ export const hud = {
   say(who, t, s = 3.2) { const e = $('cap'); e.innerHTML = `<b>${who}:</b> ${esc(t)}`; e.classList.remove('hide'); capT = s; },
   /* buttons for thumbs. With a keyboard the same line of text ('LEFT, RIGHT: RUN &nbsp; SPACE: HOP') becomes little keys that go down with the real ones */
   pads(L, keys, big) {
-    const e = $('pads'); e.innerHTML = ''; caps = []; cued = '';
-    if (!touch) { if (keys && keys[0] === '<') e.innerHTML = keys; else if (keys) e.innerHTML = `<div class="keys${big ? ' big' : ''}">` + keys.split('&nbsp;').map(group).join('') + '</div>'; caps = [...e.querySelectorAll('kbd')]; caps.forEach(c => c.classList.toggle('on', !!held[codeOf(c)])); return; }
+    const e = $('pads'); e.innerHTML = ''; caps = []; cued = ''; now = [L, keys, big]; if (pad.on && keys && keys[0] !== '<') keys = line(keys);
+    if (!touch || pad.on) { if (keys && keys[0] === '<') e.innerHTML = keys; else if (keys) e.innerHTML = `<div class="keys${big ? ' big' : ''}">` + keys.split('&nbsp;').map(group).join('') + '</div>'; caps = [...e.querySelectorAll('kbd')]; caps.forEach(c => c.classList.toggle('on', !!held[codeOf(c)])); return; }
     for (const [k, l] of L) { const b = document.createElement('button'); b.textContent = l; b.dataset.k = k; b.onpointerdown = v => { v.preventDefault(); v.stopPropagation(); try { b.setPointerCapture(v.pointerId); } catch (e) { } down(k, v); }; const o = () => up(k); b.onpointerup = b.onpointercancel = b.onlostpointercapture = o; b.oncontextmenu = v => v.preventDefault(); if (held[k]) b.classList.add('on'); e.append(b); caps.push(b); }
   },
   /* the buttons that count right now ('lr', 'a', ''): they glow */
-  face, cue(s) { if (s === cued) return; cued = s; for (const c of caps) c.classList.toggle('cue', s.includes(codeOf(c))); },
+  face, cue(s) { if (s === cued) return; cued = s; for (const c of caps) c.classList.toggle('cue', !!s && (c.dataset.m ? c.dataset.m.split(' ').some(k => s.includes(k)) : s.includes(codeOf(c)))); },
   /* a finger or the mouse on the picture: a ring where it is; 0 down, 1 dealt with, 2 moved, 3 up */
   touch(e, n) {
     if (n === 0) { verdict(); const r = document.createElement('i'); r.className = 'ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; $('floats').append(r); setTimeout(() => r.remove(), 450); ring = r; press('m', 1); if (!dot && e.pointerType !== 'mouse') { dot = document.createElement('i'); dot.className = 'dot'; dot.dataset.id = e.pointerId; $('floats').append(dot); } }
@@ -70,3 +78,10 @@ export const hud = {
   step(dt) { rowdy(dt); gizstep(dt); if (popT > 0 && (popT -= dt) <= 0) $('pop').innerHTML = ''; if (capT > 0 && (capT -= dt) <= 0) $('cap').classList.add('hide'); },
 };
 export { esc };
+/* somebody picked up the controller, or put it down: every key on the screen changes its face */
+const facelift = () => {
+  if (now && $('pads').firstChild) { const c = cued; hud.pads(...now); hud.cue(c); }
+  for (const e of document.querySelectorAll('[data-c]')) { if (e.closest('#pads .keys')) continue; const c = e.dataset.c; if (e.tagName !== 'KBD') { e.textContent = named(c, e.dataset.t); continue; } const k = pad.on && (e.dataset.p || button(c)); e.classList.remove('gp', 'gA', 'gB', 'gX', 'gY', 'gs', 'gl', 'gd'); if (k) { e.classList.add(...skin(k).split(' ')); e.innerHTML = ink(k); } else e.textContent = (Object.values(FACE).find(f => f[0] === c) || [0, word(c)])[1]; }
+  if (ui.firstChild) { if (pad.on) { if (sel < 0) pickFirst(); } else if (touch) { btns().forEach(b => b.classList.remove('sel')); sel = -1; } }
+};
+pad.swap.push(facelift);

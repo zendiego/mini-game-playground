@@ -1,6 +1,6 @@
 /* The stage: one renderer, one camera, one sun; and the buttons. */
 import { now } from './theme.js';
-import { T, clamp, lerp } from './geo.js'; import { win } from './screen.js';
+import { T, clamp, lerp } from './geo.js'; import { win } from './screen.js'; import { pad, read, rumble, btn, name } from './pad.js'; export { pad };
 
 export const touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 export const canvas = document.getElementById('gl');
@@ -33,7 +33,7 @@ const at = new T.Vector3(), L = new T.Vector3(); let shake = 0;
 export const eye = new T.Vector3();
 /* look from a to b; k: how quickly the camera gets there (none: at once) */
 export function look(a, b, f, k, dt) { if (f && Math.abs(f - view.fov) > .02) lens(k ? lerp(view.fov, f, 1 - Math.exp(-k * dt)) : f); if (!k) { eye.set(...a); at.set(...b); } else { const t = 1 - Math.exp(-k * dt); eye.lerp(L.set(...a), t); at.lerp(L.set(...b), t); } }
-export function jolt(a) { shake = Math.max(shake, a); }
+export function jolt(a) { shake = Math.max(shake, a); rumble(a); }
 export function draw(s, dt) { shake *= Math.exp(-dt * 7); cam.position.copy(eye); if (shake > .002) cam.position.add(L.set((Math.random() - .5) * shake, (Math.random() - .5) * shake, 0)); cam.lookAt(at); rend.render(s, cam); if (inset.on && inset.w > .01) small(s); }
 /* a second window into the same scene, with its own camera: x y w h in parts of the screen from the top left, pos, at, fov, focus = where its shadows are, big = worth its own shadows; marks = spot() answers for this window */
 export const inset = { on: false, x: 0, y: 0, w: 0, h: 0, pos: [0, 0, 0], at: [0, 0, 0], fov: 45, focus: 0, main: 0, big: false, marks: false }; const cam2 = new T.PerspectiveCamera(45, 1, .1, 700);
@@ -55,13 +55,28 @@ export function down(k, e) { if (held[k]) return; held[k] = true; tell(k, 0); si
 export function up(k, e) { if (!held[k]) return; held[k] = false; tell(k, 2); sink && sink.up && sink.up(k, e); tell(k, 3); }
 export const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'a', Enter: 'a', KeyX: 'b', ShiftLeft: 'b', ShiftRight: 'b', KeyE: 'b', Escape: 'esc', KeyM: 'mute' };
 /* what the letter keys are called on this keyboard: the W place says Z on a French one */
-const glyph = {}; export const cap = c => glyph[c] || c.replace('Key', '');
+const glyph = {}; export const word = c => c === 'Space' ? 'SPACE' : c === 'ArrowUp' ? 'UP' : c === 'ArrowDown' ? 'DOWN' : c === 'ArrowLeft' ? 'LEFT' : c === 'ArrowRight' ? 'RIGHT' : glyph[c] || c.replace(/Key|Digit/, '');
+/* and on a controller, the button that does it (pad.js) */ export const button = c => btn(c, Object.keys(KEY).filter(k => KEY[k] === KEY[c])); export const cap = c => pad.on && name(button(c)) || word(c);
+/* what to write on a key drawn by a game itself: t is what a thumb on the glass should read. Put tag(c, t) into its element and the name follows whoever is playing */
+export const named = (c, t) => touch && !pad.on ? t : cap(c), tag = (c, t = '') => `data-c="${c}" data-t="${t}"`;
 try { navigator.keyboard.getLayoutMap().then(m => m.forEach((v, c) => { if (/^Key/.test(c) && /^[a-z]$/i.test(v)) glyph[c] = v.toUpperCase(); }), () => { }); } catch (e) { }
-/* left and right, as this player presses them */ export const ad = () => touch ? '\u25C0, \u25B6' : cap('KeyA') + ', ' + cap('KeyD');
+/* left and right, as this player presses them */ export const ad = () => touch && !pad.on ? '\u25C0, \u25B6' : cap('KeyA') + ', ' + cap('KeyD');
 /* a key lets go of what it pressed, even if the letters changed meanwhile */ const dn = {};
 addEventListener('keydown', e => { if (/^Key/.test(e.code) && /^[a-z]$/i.test(e.key)) glyph[e.code] = e.key.toUpperCase(); const k = mine && mine[e.code] || KEY[e.code]; if (!k || e.ctrlKey || e.metaKey) return; if (e.target.closest && e.target.closest('button') && k === 'a') e.preventDefault(); if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (!e.repeat) { dn[e.code] = k; down(k); } });
 addEventListener('keyup', e => { const k = dn[e.code] || KEY[e.code]; delete dn[e.code]; if (k) up(k); });
 addEventListener('blur', () => { for (const k in held) up(k); });
-const PAD = [[0, 'a'], [1, 'b'], [2, 'b'], [9, 'esc'], [14, 'l'], [15, 'r'], [12, 'u'], [13, 'd'], [4, 'l'], [5, 'r']], was = {};
-export function pads() { const g = navigator.getGamepads ? [...navigator.getGamepads()].find(Boolean) : null; if (!g) return; const on = {}; for (const [i, k] of PAD) if (g.buttons[i] && g.buttons[i].pressed) on[k] = 1; if (g.axes[0] < -.45) on.l = 1; if (g.axes[0] > .45) on.r = 1; if (g.axes[1] < -.55) on.u = 1; if (g.axes[1] > .55) on.d = 1; for (const k of ['a', 'b', 'esc', 'l', 'r', 'u', 'd']) if (!!on[k] !== !!was[k]) { on[k] ? down(k) : up(k); was[k] = on[k]; } }
+/* ---- the controller: its buttons are turned into key places (pad.js), or into steps through a menu ---- */
+const MENU = { A: 'a', B: 'back', MENU: 'start', LB: 'tl', RB: 'tr', Y: 'any', LL: 'l', LR: 'r', LU: 'u', LD: 'd', DL: 'l', DR: 'r', DU: 'u', DD: 'd' }, was = {}, src = {}; let rep = 0, rk = '', pt = 0;
+const code = b => { if (b === 'MENU') return 'esc'; if (b === 'VIEW') return 'mute'; const c = pad.sp.m[b]; return c && (mine && mine[c] || KEY[c]) || ''; };
+const let1 = b => { const k = src[b]; was[b] = false; src[b] = ''; if (k && !Object.keys(src).some(o => src[o] === k)) up(k); };
+export function pads() {
+  const menu = pad.menu = !!(sink && sink.menu), now = performance.now(), dt = Math.min(.1, (now - pt) / 1000); pt = now; const on = read();
+  if (!on) { for (const b in was) if (was[b]) let1(b); rk = ''; return; }
+  for (const b in on) { if (on[b] === !!was[b]) continue; if (!on[b]) { let1(b); continue; } was[b] = true; const k = src[b] = sink && sink.menu ? MENU[b] : code(b); if (!k) continue; if (menu && 'lrud'.includes(k)) { rk = b; rep = .38; } /* a menu hears every press, also when the last one was for a game */ if (sink && sink.menu) held[k] = false; down(k); }
+  /* a held direction keeps walking through a menu, and the other stick rolls a long list */
+  if (menu && sink && sink.menu) { if (rk && on[rk]) { if ((rep -= dt) < 0) { rep = .11; sink.down(src[rk]); } } else rk = ''; if (pad.ry && sink.roll) sink.roll(pad.ry * dt); }
+}
+/* how far to the right (x) or down (y): all the way with a key, as far as it is tilted with a stick */
+export const axis = k => { const v = pad.on ? k === 'x' ? pad.x : pad.y : 0; return v || (k === 'x' ? (held.r ? 1 : 0) - (held.l ? 1 : 0) : (held.d ? 1 : 0) - (held.u ? 1 : 0)); };
+/* a length of more than 1 is cut to 1, less than 1 is a gentle push */ export const push = l => Math.max(1, l);
 addEventListener('resize', size);

@@ -2,7 +2,7 @@
    then all of them do the same three things: plant in the gold, hold, let go when straight up. The goose may flap as well, and the snake is his own pole.
    Everybody gets one go and all the heights are added up. x = where the nose is. */
 import { T, clamp, lerp, sign, TAU, ease } from './geo.js'; import { make } from './worlds.js';
-import { stage, look, view, jolt, touch, cap, held, ad } from './core.js';
+import { stage, look, view, jolt, touch, cap, held, ad, named } from './core.js';
 import { person, POSE } from './people.js';
 import { boom, sweep } from './comic.js';
 import * as P from './props.js';
@@ -93,7 +93,7 @@ export default {
         step(dt) { D.ate = Math.max(0, D.ate - dt); D.gv = lerp(D.gv, D.ate ? -.35 : D.on ? .72 : -.62, 1 - Math.exp(-dt * 5.5)); D.g = clamp(D.g + (D.gv + S(tt * 2.3) * .13) * dt); if (D.g <= 0 || D.g >= 1) D.gv = 0; const o = Math.abs(D.g - .5); if (D.g > .93 && !D.ate) { D.ate = 1.1; v *= .35; badly(); say('ATE IT!', 'no', 1); sfx('chomp'); sfx('bray', .6); bt.burst(20, x + .6, 1.4, 0, { c: ['#ff8a2f', '#4f9e3a'], v: 3, s: .07 }); } if (D.g < .1 && nT <= 0) { badly(.25); say('WON\'T BUDGE!', 'no', 1); sfx('bray', .6); } heat = clamp(heat + (o < .07 ? .42 : o < .16 ? .22 : -.6) * dt); D.zT += dt; if (o < .16 && D.zT > .85) { D.zT = 0; good(o < .08, o < .08 ? '' : 'KEEP IT THERE!'); } go(D.ate ? 3 : o < .07 ? 12.8 : o < .17 ? lerp(12.8, 11, (o - .07) / .1) : D.g > .5 ? lerp(11, 7.5, clamp((o - .17) / .25)) : lerp(11, 1.8, clamp((o - .17) / .27)), dt); str += v * .13 * dt; },
         meter() { return { v: D.g, off: Math.max(0, Math.abs(D.g - .5) - .05) / .36, next: 0, wait: D.on ? 0 : clamp((D.g - .3) / .35) }; }, cue: () => D.g < .46 && !D.on ? 'a' : '', bot(z) { const W = D.g + D.gv * .1 < .5 * z; if (W && !D.on) act('a'); else if (!W && D.on) off('a'); },
       } }, way = () => WAY[A().w];
-    const FTK = '<path d="M-9 -15H9V-3H14L0 13L-14 -3H-9z" fill="#58b85a" stroke="#141a3c" stroke-width="2" stroke-linejoin="round"/>', key = o => [touch ? o : 'SPACE', ''], two = () => touch ? ['\u25C0', '\u25B6'] : [cap('KeyA'), cap('KeyD')];
+    const FTK = '<path d="M-9 -15H9V-3H14L0 13L-14 -3H-9z" fill="#58b85a" stroke="#141a3c" stroke-width="2" stroke-linejoin="round"/>', key = o => [named('Space', o), ''], two = () => [named('KeyA', '\u25C0'), named('KeyD', '\u25B6')];
     /* dials for the plant and the let-go: where the needle is, best spot straight up */
     const dP = d => .5 + .47 * Math.sign(d) * (1 - Math.exp(-Math.abs(d) / 3.2)), WG = () => .45 * wide, WR = 1.8, dA = o => clamp(.5 + (o - TOPA) * .45), AG = () => .13 * wide;
     const ready = () => { st = 'run'; tt = 0; x = X0; y = 0; v = 0; pw = 0; heat = 0; streak = 0; str = 0; F = null; a = 0; rz = 0; age = [9, 9]; last = ''; chase = 0; tr = []; const z = A(); PL = z.pl; REACH = PL * .8; GOLD = BOX - REACH; spotM.position.x = GOLD; BL.forEach((m, i) => { m.visible = i === n; }); HAY.position.x = z.e - .9; hole.visible = false; lanes.visible = z.w === 'wind'; O().rig.rotation.z = 0; O().rig.visible = true; way().set(); Zm.set(z.id, way().two ? two() : key(way().nm)); if (way().two) hud.pads([['l', '\u25C0'], ['r', '\u25B6']], way().pad); else hud.pads([['a', way().nm]], way().pad); hud.notitle(); score(); hud.pop(z.n + ' ' + z.v, 'good', 1.5, z.k.replace('A, D', ad())); sound(z.s); };

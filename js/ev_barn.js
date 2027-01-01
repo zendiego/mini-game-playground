@@ -2,7 +2,7 @@
    In the way: drunks who lurch, a dog who wants your britches, a loose pig. Circle any of those and it pays.
    Animals run inside a rainbow ring and steal: whoever they touch joins THEIR chain (q.crew, st 'stolen'), and out of your train it takes up to four at a time. Circle the animal and you get the whole chain. */
 import { T, clamp, lerp, TAU, ease } from './geo.js'; import { make } from './worlds.js';
-import { stage, look, view, jolt, held, spot, aim, touch } from './core.js';
+import { stage, look, view, jolt, held, spot, aim, touch, axis } from './core.js';
 import { person, doll, POSE, FOLK, run, reach } from './people.js';
 import { boom, gab, sweep } from './comic.js';
 import * as P from './props.js';
@@ -175,7 +175,7 @@ export default {
         t += dt; cd -= dt; beat += dt * 2.1; safe -= dt; hush -= dt; hype = Math.max(0, hype - dt * .16); let hopY = 0, spin = 0;
         if (st === 'go') { tl -= dt; let ax = 0, az = 0;
           if (hit) { /* a drunk is swinging you, or the dog got a mouthful */ hit.t -= dt; if (hit.k === 'hug') { hit.a += dt * 11; const a = hit.a; X = clamp(hit.x + S(a) * .33, -WX, WX); Z = clamp(hit.z + Math.cos(a) * .33, Z0, Z1); hit.w.d[0] = hit.x - S(a) * .33; hit.w.d[2] = hit.z - Math.cos(a) * .33; hit.w.d[3] = a; face = a + Math.PI; vx = vz = 0; if (hit.t < 0) { hit.w.st = 'down'; hit.w.n = 1.9; hit.w.k = 0; sfx('thoonk'); vx = S(a) * 5; vz = Math.cos(a) * 5; } } else { hopY = Math.abs(S(hit.t / 1.15 * Math.PI * 2)) * .75; } if (hit.t < 0) { hit = null; safe = 1.8; } }
-          else { ax = (held.r ? 1 : 0) - (held.l ? 1 : 0); az = (held.d ? 1 : 0) - (held.u ? 1 : 0); let l = Math.hypot(ax, az); if (l) { ax /= l; az /= l; tgt = null; } else if (tgt) { ax = tgt[0] - X; az = tgt[1] - Z; l = Math.hypot(ax, az); if (l < .12) ax = az = 0; else { const k = Math.min(1, l / .35) / l; ax *= k; az *= k; } } }
+          else { ax = axis('x'); az = axis('y'); let l = Math.hypot(ax, az); if (l) { l = Math.max(1, l); ax /= l; az /= l; tgt = null; } else if (tgt) { ax = tgt[0] - X; az = tgt[1] - Z; l = Math.hypot(ax, az); if (l < .12) ax = az = 0; else { const k = Math.min(1, l / .35) / l; ax *= k; az *= k; } } }
           const sp = 4.7 + G.stat('zip') * .25; vx = lerp(vx, ax * sp, 1 - Math.exp(-dt * 13)); vz = lerp(vz, az * sp, 1 - Math.exp(-dt * 13)); X = clamp(X + vx * dt, -WX, WX); Z = clamp(Z + vz * dt, Z0, Z1); const v = Math.hypot(vx, vz); if (v > .4 && !hit) face = turnTo(face, Math.atan2(vx, vz), 1 - Math.exp(-dt * 13)); ph += v * dt / 1.7;
           let q = path[0], d = Math.hypot(X - q[0], Z - q[1]); while (d >= .05) { path.unshift([q[0] + (X - q[0]) / d * .05, q[1] + (Z - q[1]) / d * .05]); if (!hit) tn = Math.min(TR, tn + 1); q = path[0]; d = Math.hypot(X - q[0], Z - q[1]); } if (path.length > 580) path.length = 580;
           if (v > 2 && Math.random() < dt * 16) bt.add(X, .05, Z, { c: '#ffffff', v: .8, s: .05, l: .5, g: 1.5 });

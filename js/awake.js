@@ -4,6 +4,7 @@
    On menus, on pause and when nobody has touched anything for IDLE seconds the phone may sleep as usual. */
 const IDLE = 240, UA = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1, ver = UA.match(/(?:OS |Version\/)(\d+)[._](\d+)/), home = navigator.standalone === true;
 const broken = apple && home && ver && +ver[1] + ver[2] / 100 < 18.04, has = 'wakeLock' in navigator && !broken;
+export const stir = () => { touched = performance.now(); };
 let want = () => false, lock = null, asking = false, no = has ? 0 : Infinity, film = null, rolling = false, touched = performance.now();
 const secs = () => performance.now() / 1000, on = () => !document.hidden && performance.now() - touched < IDLE * 1000 && !!want();
 async function ask() {

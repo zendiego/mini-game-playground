@@ -2,6 +2,7 @@
    Sideways on Android: full screen with landscape locked. Anywhere that is refused (iPhone, a frame, after backing out) the page itself is turned a quarter while the phone is upright.
    Full screen is its own button. Safari on an iPhone has none for web pages: there it plays without the browser's bars from the Home Screen (manifest).
    While turned, touches and element boxes are translated here, so the rest of the game only ever sees a landscape screen. */
+import { pad } from './pad.js';
 const root = document.documentElement, body = document.body, hand = matchMedia('(pointer: coarse)').matches;
 const KEEP = 'holler.side'; let turned = false, side = false; try { side = localStorage.getItem(KEEP) === '1'; } catch (e) { }
 export function win() {
@@ -37,7 +38,7 @@ const sit = () => { try { const o = screen.orientation; if (side) { const p = o.
 const enter = () => { try { const p = req.call(root, { navigationUI: 'hide' }); p && p.then ? p.then(sit, () => { }) : sit(); } catch (e) { } };
 const leave = () => { own = true; (document.exitFullscreen || document.webkitExitFullscreen).call(document); }; let own = false;
 function label() {
-  if (!bf) return; if (!hand) { bf.textContent = (full() ? 'SMALL SCREEN' : 'FULL SCREEN') + ' (B)'; return bf.classList.toggle('hide', !can); }
+  if (!bf) return; if (!hand) { bf.textContent = (full() ? 'SMALL SCREEN' : 'FULL SCREEN') + (pad.on ? '' : ' (B)'); return bf.classList.toggle('hide', !can); }
   bs.textContent = side ? 'UPRIGHT' : 'SIDEWAYS'; bs.classList.toggle('hide', !side && innerWidth > innerHeight);
   bf.textContent = full() ? 'SMALL SCREEN' : 'FULL SCREEN'; bf.classList.toggle('hide', app || !(can || iphone));
 }
@@ -59,3 +60,5 @@ if (!hand && bf && can) {
   addEventListener('keydown', e => { if (e.code === 'KeyB' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) flip(); });
   for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { label(); if (full()) own = false; else if (!own) $('bq').click(); else own = false; });
 }
+
+/* B is a button too: on a controller it is not the key for full screen */ pad.swap.push(label);

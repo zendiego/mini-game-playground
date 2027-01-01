@@ -1,7 +1,7 @@
 /* DUELING BANJOS: one long tune that never stops, on four strings; A S D F lie in a row the same way, and on a phone you tap the strings themselves.
    The other one plays a lick, then the same lick is yours. Every note of it sounds: the gray ones play themselves, the colored ones are up to you, and every round there are more of those. */
 import { T, clamp, lerp, TAU } from './geo.js'; import { make } from './worlds.js';
-import { stage, look, view, jolt, own, touch, cap, spot, down, up } from './core.js';
+import { stage, look, view, jolt, own, touch, cap, spot, down, up, tag, named } from './core.js';
 import { $ } from './ui.js';
 import { person, reach } from './people.js';
 import * as P from './props.js';
@@ -64,7 +64,7 @@ export default {
       reach(p, 'R', at(-.02 + l.sw * .03, .02 - l.sw * .13 * a, .1 + l.pick * .05 * a), pole(-.7, .1, .75)); reach(p, 'L', at(l.fr + .06 + (l.go > 0 && busy ? Math.sin(t * 38) * .012 : 0), -.035 - l.pick * .012, .055), pole(.7, -.35, .15)); };
     return {
       scene: s, start() { play(null); own({ KeyA: '1', KeyS: '2', KeyD: '3', KeyF: '4', KeyG: '5' }); $('extra').append(box);
-        caps = COL.map((c, i) => { const b = document.createElement('button'); b.innerHTML = `<i></i><b>${touch ? '' : cap(CODE[i])}</b>`; b.style.setProperty('--c', c); b.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) { } down(ID[i]); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => up(ID[i]); b.oncontextmenu = e => e.preventDefault(); box.append(b); return b; }); hud.left('POINTS', 0, ''); hud.right('STREAK', 0, ''); G.count(() => { st = 'go'; B = -LEAD - .5; ls = B - 1; bar = hud.bar([[0, .2, 'r']]); hud.pop('THEY GO FIRST', '', 1.4, 'THEN IT\'S YOUR TURN'); }); },
+        caps = COL.map((c, i) => { const b = document.createElement('button'); b.innerHTML = `<i></i><b ${tag(CODE[i])}>${named(CODE[i], '')}</b>`; b.style.setProperty('--c', c); b.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) { } down(ID[i]); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => up(ID[i]); b.oncontextmenu = e => e.preventDefault(); box.append(b); return b; }); hud.left('POINTS', 0, ''); hud.right('STREAK', 0, ''); G.count(() => { st = 'go'; B = -LEAD - .5; ls = B - 1; bar = hud.bar([[0, .2, 'r']]); hud.pop('THEY GO FIRST', '', 1.4, 'THEN IT\'S YOUR TURN'); }); },
       down(k) { const i = ID.indexOf(k); if (i >= 0) { caps[i] && caps[i].classList.add('on'); fret(i); } }, up(k) { const i = ID.indexOf(k); if (i >= 0) { caps[i] && caps[i].classList.remove('on'); letgo(i); } }, end() { box.remove(); },
       test: () => ({ go: st === 'go', st, B, N, w: bps(), d: dir, pts, right, wrong, best, crowd, twos }),
       cue() { if (st !== 'go') return ''; let c = ''; for (const n of N) if (n.mine && !n.st && Math.abs(n.b - B) < .35) c += ID[n.k]; return c; },
