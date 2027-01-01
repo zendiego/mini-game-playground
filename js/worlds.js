@@ -51,6 +51,6 @@ worlds({
     words: [[/POSSUM HOLLOW/g, 'POSSUM KINGDOM'], [/\bhay\b/g, 'gingerbread'], [/\bHAY\b/g, 'GINGERBREAD'], [/\bBARNYARD\b/g, 'ROYAL']],
   },
 });
-const skin = new Set(CAST.map(c => c.skin && c.skin.toLowerCase())).add('#6fdc6a' /* the third banjo string: its button is this green */), seen = new Map(), col = new T.Color(), O = {};
+const skin = new Set(CAST.map(c => c.skin && c.skin.toLowerCase())).add('#6fdc6a').add('#ff5a4a') /* banjo strings: same colours as their buttons */, seen = new Map(), col = new T.Color(), O = {};
 const dye = c => { const w = now.w, k = w.sky[0] + c; let r = seen.get(k); if (r) return r; col.set(c); const x = '#' + col.getHexString(); if (skin.has(x)) r = c; else { col.getHSL(O); r = w.map(O.h, O.s, O.l) || c; } if (seen.size > 4000) seen.clear(); seen.set(k, r); return r; };
 export const make = (fn, o) => now.w ? make0(b => painted(dye, () => fn(b)), o) : make0(fn, o);
