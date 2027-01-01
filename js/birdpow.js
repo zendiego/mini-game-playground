@@ -4,6 +4,7 @@ import { T, make, clamp, lerp, TAU, ease } from './geo.js';
 import { touch } from './core.js';
 import { $ } from './ui.js';
 import * as P from './props.js';
+import { MORE_POW } from './cast_pow.js';
 const S = Math.sin, C = Math.cos, R = (a = 1) => (Math.random() * 2 - 1) * a;
 const heart = c => b => { b.ball(-.06, .05, 0, .085, .085, .05, c, 8); b.ball(.06, .05, 0, .085, .085, .05, c, 8); b.slab([[-.13, .02], [.13, .02], [0, -.17]], -.045, .045, c); }, bill = b => { b.box(0, 0, 0, .2, .01, .1, '#7dbf6a'); b.box(0, .006, 0, .07, .008, .06, '#d9f0c0'); };
 export const POW = {
@@ -22,6 +23,7 @@ export const POW = {
   chad: { n: 'BUY THE POINT', x: 'KEEP THE CHANGE, PARTNER', c: '#7dff8a', hit(k) { k.op.mode = 'grab'; k.sfx('ting'); k.sfx('perfect'); for (let i = 0; i < 34; i++) { const m = k.add(make(bill, { cast: false })), x = k.op.x + R(2), z = k.op.z + R(1.2), d = Math.random() * .5, q = R(3); k.fx(k.B.T + 1.2, u => { const v = clamp((u - d * .5) * 2.2); m.position.set(x + S(v * 9 + q) * .3 * (1 - v), lerp(5.5, .05, v), z); m.rotation.set(S(v * 8 + q) * (1 - v), q + v * 3, C(v * 7 + q) * (1 - v)); m.scale.setScalar(1.5); }); } } },
   gus: { n: 'THE TREE LINE', x: '...', c: '#b08a68', hit(k) { const B = k.B; k.me.big = 1; k.op.mode = 'bounce'; k.op.bt = -B.T * .92; B.T *= .62; k.op.bt = -B.T; B.ap *= .5; k.sfx('crash'); k.jolt(.4); k.fx(B.T, () => { const p = B.m.position; k.bt.add(p.x, p.y, p.z, { c: '#7a5232', v: 1, s: .16, l: .7 }); k.bt.add(p.x, p.y, p.z, { c: '#ffb04a', v: 1, s: .13, g: -1, l: .5 }); }, () => { k.jolt(.9); k.sfx('pow'); k.sfx('thoonk'); for (let i = 0; i < 44; i++) { const a = i / 44 * TAU; k.bt.add(B.x1, .1, B.z1, { c: ['#6b4a28', '#7cc24e', '#a8763f'][i % 3], vx: S(a) * 4, vz: C(a) * 4, up: 5, v: 2, s: .18, l: 1.2 }); } const c = k.add(make(b => { b.disc(0, .02, 0, 1, '#4a3018', 22); b.disc(0, .025, 0, .6, '#33200f', 18); }, { cast: false })); c.position.set(B.x1, .03, B.z1); k.fx(3, u => c.scale.setScalar(Math.min(1, u * 14) * 1.2)); }); } },
 };
+Object.assign(POW, MORE_POW); /* the ones from the other games: cast_pow.js */
 /* what the other one does while it lasts: [pose, height, tilt] */
 export const plight = (o, t, base) => { const a = S(t * 9), b = S(t * 17); switch (o.mode) {
   case 'tape': return [{ b: [0, .1 + a * .15, a * .3, b * .1], L: [1.6 + b, 1.1, .3], R: [1.6 - b, 1.1, .3], l: [.05, -.03, .05], r: [.05, -.03, .05], n: [.4, 0, a * .2] }, Math.abs(S(t * 8)) * .16, 0];

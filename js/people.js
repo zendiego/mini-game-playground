@@ -1,6 +1,7 @@
 /* The cast, and how a person is built and moved. Normal proportions, few clear parts.
    A person faces +z. Their left is +x. Poses are joint angles; forward is positive. */
 import { T, B, MAT, MAT2, TAU, clamp, lerp, mix, melt, make } from './geo.js';
+import { MORE, TOPS, HAIRS } from './cast_more.js';
 
 const PI = Math.PI;
 const plaid = (a, b) => (i, k) => (i % 2 ? (k % 2 ? a : mix(a, b, .55)) : (k % 2 ? mix(a, b, .55) : b));
@@ -39,6 +40,7 @@ function head(b, c) {
     case 'fade': cap0(.17, .99); back(.09, .09, .05); break;
     case 'shaggy': cap0(.13, 1.08); back(-.06, .11, .07); break;
     case 'bob': b.tube([[.0, .09, .06, 0, -.045], [.05, .125, .1, 0, -.03], [.14, .12, .108, 0, -.025], [.21, .1, .1, 0, -.012], [.25, .03, .03, 0, -.01]], H, 12); break;
+    default: if (HAIRS[c.hair]) HAIRS[c.hair](b, H, cap0, back);
   }
   const beard = c.beardCol || H;
   if (c.beard === 'full') { b.tube([[-.13, .02, .016, 0, .07], [-.06, .062, .042, 0, .066], [.0, .084, .066, 0, .046], [.05, .092, .074, 0, .032], [.09, .094, .05, 0, .02]], beard, 10); b.at(0, .056, .102, q => { q.box(0, 0, 0, .078, .02, .022, beard); q.box(0, -.022, .004, .034, .014, .016, '#7a2b26'); }); }
@@ -54,6 +56,7 @@ export function glasses(b, c) {
   if (c.specs) for (const s of [-1, 1]) { b.at(s * .04, .127, .11, q => { q.slab([[-.032, -.02], [.032, -.02], [.034 + (s > 0 ? .014 : 0), .024 + (s > 0 ? .012 : 0)], [-.034 - (s < 0 ? .014 : 0), .024 + (s < 0 ? .012 : 0)]], 0, .008, c.specs); q.slab([[-.023, -.013], [.023, -.013], [.024, .015], [-.024, .015]], .008, .011, '#e9f6ff'); q.ball(0, -.002, .012, .008, .01, .003, '#1b1b26', 6); }); b.box(s * .09, .13, .055, .006, .01, .11, c.specs); }
 }
 export function hat(b, c) {
+  if (TOPS[c.hat]) return TOPS[c.hat](b, c);
   const hc = c.hatCol || '#c8352f', hb = c.hatCol2 || '#ffffff';
   if (c.hat === 'cap') { b.tube([[.15, .104, .112, 0, -.006], [.2, .102, .112, 0, -.006], [.246, .075, .085, 0, -.008], [.264, .012, .012, 0, -.008]], (i, k, n) => k >= 0 && (k <= 1 || k >= n - 3) && c.mesh ? hb : c.mesh ? mix(hc, '#ffffff', .1) : hc, 12); b.at(0, .16, .1, q => q.slab([[-.08, 0], [.08, 0], [.074, .07], [.035, .105], [-.035, .105], [-.074, .07]], -.008, .006, c.bill || hc), 0, PI / 2 + .16); b.box(0, .185, .098, .05, .036, .016, c.patch || '#ffd23f'); }
   if (c.hat === 'straw') { b.tube([[.155, .2, .215, 0, 0], [.168, .2, .215, 0, 0], [.176, .112, .12, 0, 0]], [mix(hc, '#7a5a1a', .15), hc], 14); b.tube([[.17, .11, .118], [.2, .108, .116], [.202, .106, .114], [.25, .095, .102], [.275, .05, .06]], [hb, hb, hc, hc], 14); }
@@ -180,6 +183,7 @@ export const CAST = [
     skin: '#f3c6a5', shirt: plaid('#7fb2e8', '#ffffff'), shirtFlat: '#7fb2e8', sleeve: 2, vest: '#33456e', pants: '#d9c59a', hair: 'slick', hairCol: '#6a4526', shoes: '#c98a4a', boots: '#c98a4a', hat: 0, shades: 0 },
   { id: 'gus', name: 'COUSIN GUS', from: 'THE TREE LINE', tag: 'HE\'S JUST TALL.', bio: 'Nobody remembers whose cousin. Very quiet. Great at everything. Blurry in photographs.', zip: 5, heft: 5, aim: 2, grit: 5, win: '...', lose: '... ...', secret: 1,
     skin: '#8a6a50', h: 1.2, shirt: '#6a4328', shirtFlat: '#6a4328', sleeve: 2, pants: '#5f3b23', hair: 'shaggy', hairCol: '#5a3720', beard: 'wild', beardCol: '#5a3720', girth: .5, sw: 1.3, arms: .25, shoes: '#4a2c1a', glove: '#4a2c1a', hat: 'cap', hatCol: '#ff8a2a', bill: '#e0701a', patch: '#ffffff' },
+  ...MORE, /* everybody from the other games: cast_more.js */
 ];
 export const who = id => CAST.find(c => c.id === id);
 

@@ -4,6 +4,7 @@
    wild() = the opponent doing one; sigMove() = you doing one, a flurry like the ones in toothpow.js; legend() = your star. */
 import { T, make, clamp, lerp, TAU, ease, mix } from './geo.js';
 import * as P from './props.js';
+import { MORE_SIGS } from './cast_sigs.js';
 const S = Math.sin, C = Math.cos, R = k => (Math.random() * 2 - 1) * k, any = a => a[Math.random() * a.length | 0], V = new T.Vector3(), W = new T.Vector3();
 const ringOf = (b, r, w, col, n = 14, y = 0) => { for (let i = 0; i < n; i++) { const a = i / n * TAU, c = (i + 1) / n * TAU; b.cap([S(a) * r, C(a) * r, y], [S(c) * r, C(c) * r, y], w, w, col, 5); } };
 const bottle = (b, c, lab, h = .3, r = .09) => { b.tube([[-h / 2, r * .9, r * .9], [-h / 2 + .02, r, r], [h * .18, r, r], [h * .32, r * .42, r * .42], [h * .5, r * .4, r * .4]], c, 12); b.tube([[h * .5, r * .5, r * .5], [h * .6, r * .46, r * .46]], '#ffd23f', 10); b.tube([[-h * .32, r * 1.03, r * 1.03], [h * .08, r * 1.03, r * 1.03]], lab, 12, { open: 1 }); };
@@ -66,6 +67,7 @@ const SIG = {
     { n: 'BARN BROOM', tag: 'SWEEP THE LEG', x: 'AND THE REST OF YOU', col: '#e8c25a', f: 'swing', w: ['SWEPT!', 'SWISH!', 'BRISTLE!'], p: b => { b.cap([0, 0, -.1], [0, 0, .5], .02, .02, '#c98a52', 6); b.at(0, 0, .48, q => q.tube([[0, .04, .03], [.06, .07, .04], [.28, .16, .06]], '#e8c25a', 9), 0, Math.PI / 2); b.at(0, 0, .55, q => q.tube([[0, .085, .052], [.03, .09, .055]], '#c4372f', 9), 0, Math.PI / 2); } },
     { n: 'STRAW STUFFIN\'', tag: 'ITCHY', x: 'THAT WAS HIS LEFT LUNG', col: '#e3c67c', f: 'spray', c: ['#e8c25a', '#f6e6a0', '#d8b04a'], w: ['ITCHY!', 'FWUFF!', 'HAY!'], p: b => b.at(0, -.1, 0, P.brick, .3, 0, 0, .42) }] },
 };
+Object.assign(SIG, MORE_SIGS); /* the ones from the other games: cast_sigs.js */
 /* the four from the barnyard: some of it is all body */
 const ZOO = {
   hog: [{ k: 'flop' }, { n: 'MUD PIE', f: 'throw', col: '#6b4526', w: ['SPLAT!', 'MUD!'], p: b => { b.ball(0, 0, 0, .15, .13, .15, '#5a3a22', 8); b.ball(.06, .05, .06, .09, .08, .08, '#7a5230', 7); b.cap([-.02, .1, 0], [-.05, .2, 0], .01, .004, '#5cb043', 4); } }, { n: 'SLOP SNORT', f: 'spray', col: '#8a9a3a', c: ['#a8b84a', '#c9d86a', '#8a5a34'], w: ['SNORRRT!', 'SLOP!'], p: b => { b.tube([[-.12, .11, .11], [.1, .15, .15]], '#8a92a4', 12); b.disc(0, .09, 0, .14, '#a8b84a', 12); b.cap([0, .08, 0], [.06, .2, 0], .02, .02, '#e8c25a', 6); b.ball(-.05, .1, .04, .05, .04, .05, '#e8463c', 7); } }, { n: 'HOG WALLOP', f: 'swing', col: '#c98a52', w: ['WALLOP!', 'SOOEY!'], p: b => { b.cap([0, 0, -.06], [0, 0, .3], .026, .03, '#c98a52', 7); b.box(0, -.09, .46, .4, .16, .24, '#a8622e', { top: '#c98a52' }); b.box(0, -.02, .46, .34, .1, .18, '#5a3a22'); } }],
