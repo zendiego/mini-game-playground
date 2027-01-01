@@ -2,6 +2,7 @@
 import { stage, drop, size, look, draw, listen, pads, view, cam, held, touch, aside } from './core.js';
 import { CAST, who } from './people.js';
 import { clamp } from './geo.js';
+import { awake, state as awakeBy } from './awake.js';
 import { calm } from './rowdy.js';
 import { hud, screen, clear, uiKeys, buckle, MED, $, esc, keyed } from './ui.js';
 import * as snd from './sound.js';
@@ -86,6 +87,7 @@ function mute() { const m = snd.mute(); $('bm').textContent = m ? 'SOUND OFF' : 
 $('bm').textContent = snd.muted ? 'SOUND OFF' : 'SOUND ON'; $('bm').onclick = e => { snd.wake(); mute(); e.target.blur(); }; $('bq').onclick = e => { e.target.blur(); pause(); };
 for (const t of ['pointerdown', 'keydown', 'touchend']) addEventListener(t, () => snd.wake(), { passive: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+/* the phone stays on from the event's rules to its result, not on menus and not on pause */ awake(() => act && !paused);
 /* a tap anywhere on the picture goes to the event */
 $('gl').addEventListener('pointerdown', e => { if (act && act.live && !paused && !(act.G && act.G.over) && act.tap) { hud.touch(e, 0); act.tap(e.clientX, e.clientY, e); hud.touch(e, 1); } });
 $('gl').addEventListener('pointermove', e => { if (act && act.live && !paused && !(act.G && act.G.over) && act.move) act.move(e.clientX, e.clientY, e); hud.touch(e, 2); }); for (const t of ['pointerup', 'pointercancel']) $('gl').addEventListener(t, e => { hud.touch(e, 3); if (act && act.live && act.lift) act.lift(e.clientX, e.clientY, e); });
@@ -99,5 +101,5 @@ export function tick(dt) {
 }
 function frame(t) { requestAnimationFrame(frame); pads(); const raw = (t - last) / 1000, dt = Math.min(.05, raw || .016); last = t; const s = tick(dt); if (s) { if (s.sky) s.sky.position.set(cam.position.x, 0, cam.position.z); draw(s, dt); }
   /* a slow phone gets fewer pixels, never fewer jokes */ if (raw < .3) { frames++; slow += raw; if (frames >= 90) { const f = slow / frames; if (f > .027 && view.q > .55) { view.q *= .82; size(); } frames = 0; slow = 0; } } }
-document.fonts.load('700 20px Fredoka').catch(() => { }).then(() => { size(); if (window.HG_TEST) window.HG_TEST({ title, cast, events, begin, tick, draw, EVENTS, SAVE, foes, set: r => run = r, act: () => act, home: () => home, finale, podium, result, table, games, CAST }); else { title(); requestAnimationFrame(frame); } });
+document.fonts.load('700 20px Fredoka').catch(() => { }).then(() => { size(); if (window.HG_TEST) window.HG_TEST({ awakeBy, title, cast, events, begin, tick, draw, EVENTS, SAVE, foes, set: r => run = r, act: () => act, home: () => home, finale, podium, result, table, games, CAST }); else { title(); requestAnimationFrame(frame); } });
 addEventListener('resize', () => { if (home && home.mode === 'title' && document.getElementById('title')) title(); });
