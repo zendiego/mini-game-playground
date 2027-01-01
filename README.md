@@ -1,6 +1,6 @@
-# Redneck Olympiads
+# Mini-Game Playground
 
-A comedy sports game: the big international multi-sport games, held in a farm valley called Possum Hollow. 54 events, for phone or computer.
+A collection of 39 small comedy games set in a farm valley called Possum Hollow, for phone or computer.
 
 Play: https://zendiego.github.io/redneck-olympiad/
 
