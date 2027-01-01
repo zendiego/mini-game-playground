@@ -3,7 +3,7 @@
    U = the shared clock and mood (fairs.js). Not dense on purpose (the user: "too dense"): about one person per metre of field, in little groups with gaps. */
 import { T, B, make, many, dice, TAU, mix, GLOW } from './geo.js';
 import { person, POSE } from './people.js';
-import * as P from './props.js';
+import * as P from './props.js'; import { now } from './theme.js';
 const S = Math.sin, C = Math.cos, pl = (a, b) => (i, k) => (i + k) % 2 ? a : b;
 const camo = (i, k) => ['#6a7a3a', '#4a5a2c', '#8a8a52'][(i * 2 + k) % 3], leo = (i, k) => (i * 3 + k) % 4 ? '#f0b850' : '#6a3a1a';
 /* what they hold; -y is away from the arm, so it points up when they cheer */
@@ -29,8 +29,9 @@ export const WHO = [
 ];
 /* fewer sides while they are made: they are seen from far off */
 const thrift = f => { const t = B.prototype.tube; B.prototype.tube = function (R, c, n = 10, o) { return t.call(this, R, c, Math.max(5, Math.round(n * .58)), o); }; try { return f(); } finally { B.prototype.tube = t; } };
-let GEO = null; export const shapes = () => GEO || (GEO = thrift(() => WHO.map(w => {
-  const p = person(w.c); if (w.h) p.hold('R', make(w.h)); if (w.l) p.hold('L', make(w.l)); p.snap({ ...(w.s ? POSE.sit : {}), L: [.05, .14, .1], R: [.05, .14, .1] }); p.root.updateMatrixWorld(true); const Q = [], N = [], K = [], A = [], m3 = new T.Matrix3(), v = new T.Vector3(), sh = { L: p.L.a.getWorldPosition(new T.Vector3()), R: p.R.a.getWorldPosition(new T.Vector3()) };
+/* another world: theme.crowd(b, i) = what number i of them wears on the head */
+const GEOS = {}; export const shapes = () => GEOS[now.t ? now.t.id : ''] || (GEOS[now.t ? now.t.id : ''] = thrift(() => WHO.map((w, wi) => {
+  const p = person(w.c); if (now.t && now.t.crowd) p.head.add(make(b => now.t.crowd(b, wi, w.c))); if (w.h) p.hold('R', make(w.h)); if (w.l) p.hold('L', make(w.l)); p.snap({ ...(w.s ? POSE.sit : {}), L: [.05, .14, .1], R: [.05, .14, .1] }); p.root.updateMatrixWorld(true); const Q = [], N = [], K = [], A = [], m3 = new T.Matrix3(), v = new T.Vector3(), sh = { L: p.L.a.getWorldPosition(new T.Vector3()), R: p.R.a.getWorldPosition(new T.Vector3()) };
   p.root.traverse(o => { if (!o.isMesh) return; let a = null; for (let q = o; q; q = q.parent) { if (q === p.L.a) a = 'L'; if (q === p.R.a) a = 'R'; } const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, E = g.attributes; m3.getNormalMatrix(o.matrixWorld); for (let i = 0; i < E.position.count; i++) { v.fromBufferAttribute(E.position, i).applyMatrix4(o.matrixWorld); Q.push(v.x, v.y, v.z); v.fromBufferAttribute(E.normal, i).applyMatrix3(m3).normalize(); N.push(v.x, v.y, v.z); K.push(E.color.getX(i), E.color.getY(i), E.color.getZ(i)); A.push(a ? sh[a].x : 0, a ? sh[a].y : 0, a === 'L' ? 1 : a ? -1 : 0); } });
   const g = new T.BufferGeometry(); for (const [k, a] of [['position', Q], ['normal', N], ['color', K], ['arm', A]]) g.setAttribute(k, new T.Float32BufferAttribute(a, 3)); return g; })));
 const SKIN = U => { const m = new T.MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = h => {

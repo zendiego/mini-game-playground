@@ -350,3 +350,13 @@ body:not(.touch) .hr.n8{gap:calc(var(--u)*-1)}
 .thb{display:flex;align-items:center;gap:calc(var(--u)*2.4);font-size:calc(var(--u)*4.2);color:var(--dim)}.thb button{padding:calc(var(--u)*1.8) calc(var(--u)*4)}.thb svg{width:calc(var(--u)*7);height:calc(var(--u)*7);display:block}.thb button.on{background:var(--gold);color:#2a1c00}.mid.res .thb{grid-column:1/-1;justify-self:center}
 
 /* the playground's longer name, upright */.tall #title h1,.tall #load h1{font-size:calc(var(--u)*26)}.ev small:empty{display:none}
+
+/* ---- themes: the row on the start card, and a hint of the world on panels (theme.js) ---- */
+.thm{display:flex;gap:calc(var(--u)*2);align-items:center;justify-content:center;width:100%;font-size:calc(var(--u)*4.4)}.thm span{color:var(--dim);margin-right:calc(var(--u)*1)}
+.thm button{flex:1;padding:calc(var(--u)*2.6) calc(var(--u)*1.5);font-size:calc(var(--u)*4.6);background:var(--a);color:#fff;border:calc(var(--u)*.8) solid transparent;box-shadow:none;opacity:.72;min-width:0}.thm button.on{border-color:var(--b);opacity:1}.tall .thm span{display:none}.tall .thm button{padding-block:calc(var(--u)*3.6);font-size:calc(var(--u)*5)}
+.evt{position:absolute;right:calc(var(--u)*1.6);top:calc(var(--u)*1.6);background:#ffd23f;color:#2a1c00;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:600}.ev{position:relative}
+/* the catapult's pull dial wears the theme too */
+body[data-theme=space] .ynk [fill="#c98a4a"]{fill:#dfe6fa}body[data-theme=space] .ynk [stroke="#8a5a30"]{stroke:#7a86b8}body[data-theme=space] .ynk [stroke="#e0b676"]{stroke:#6affd0}
+body[data-theme=cyber] .ynk [fill="#c98a4a"]{fill:#3a2f7a}body[data-theme=cyber] .ynk [stroke="#8a5a30"]{stroke:#ff3ad0}body[data-theme=cyber] .ynk [stroke="#e0b676"]{stroke:#3af0ff}
+body[data-theme=fantasy] .ynk [fill="#c98a4a"]{fill:#ffcf3a}body[data-theme=fantasy] .ynk [stroke="#8a5a30"]{stroke:#a8601a}body[data-theme=fantasy] .ynk [stroke="#e0b676"]{stroke:#4ac87a}
+.thm button{text-transform:uppercase}.mid.side .how{min-height:0;overflow-y:auto;touch-action:pan-y}.mid.side>:not(.how){flex-shrink:0}.mid.side .thm~.how{font-size:.87em}

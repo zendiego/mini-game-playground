@@ -1,6 +1,7 @@
 /* Solid shapes with flat faces: everything in the game is built from these.
    A Builder B collects coloured faces and turns them into one mesh. Metres, y up. */
 import * as T from '../lib/three.module.min.js';
+import { tx } from './theme.js';
 T.ColorManagement.enabled = false;            /* light is worked out in plain colour space: clean, flat, sunny tones */
 export { T };
 const C = new T.Color(), V = (x, y, z) => new T.Vector3(x, y, z);
@@ -31,7 +32,7 @@ export class B {
     if (n.lengthSq() < 1e-14) return this; n.normalize();
     let flip = false;
     if (c) { const m = Q.reduce((s, q) => s.add(q), V(0, 0, 0)).multiplyScalar(1 / Q.length); if (m.sub(V(c[0], c[1], c[2]).applyMatrix4(this.m)).dot(n) < 0) { flip = true; n.negate(); } }
-    C.set(col);
+    C.set(B.paint ? B.paint(col) : col);
     for (let i = 1; i < Q.length - 1; i++) for (const q of flip ? [a, Q[i + 1], Q[i]] : [a, Q[i], Q[i + 1]]) { this.p.push(q.x, q.y, q.z); this.n.push(n.x, n.y, n.z); this.c.push(C.r, C.g, C.b); }
     return this;
   }
@@ -73,6 +74,8 @@ export class B {
   geo() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); return g; }
   mesh(o = {}) { const m = new T.Mesh(this.geo(), o.mat || MAT); m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; return m; }
 }
+/* draw with other colours: painted(colour => colour, () => ..) ; everything made inside, people too */
+export const painted = (p, f) => { const o = B.paint; B.paint = p; try { return f(); } finally { B.paint = o; } };
 /* one mesh from a drawing function */
 export const make = (fn, o) => { const b = new B(); fn(b); return b.mesh(o); };
 /* many copies of one shape: list of [x, y, z, turn, scale] */
@@ -89,6 +92,7 @@ export function melt(root) {
 }
 /* lettering on a board */
 export function sign(text, w, h, o = {}) {
+  text = tx(text);
   const c = document.createElement('canvas'), k = 512 / Math.max(w, h); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d');
   g.fillStyle = o.bg || '#f4ead2'; g.fillRect(0, 0, c.width, c.height); if (o.edge) { g.strokeStyle = o.edge; g.lineWidth = c.height * .06; g.strokeRect(g.lineWidth * .9, g.lineWidth * .9, c.width - g.lineWidth * 1.8, c.height - g.lineWidth * 1.8); }
   const L = text.split('\n'); let s = c.height / L.length * .74; g.textAlign = 'center'; g.textBaseline = 'middle'; const f = () => g.font = '700 ' + s + "px Fredoka, 'Trebuchet MS', sans-serif"; f(); const mw = Math.max(...L.map(t => g.measureText(t).width)), room = c.width * .86; if (mw > room) { s *= room / mw; f(); }

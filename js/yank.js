@@ -2,7 +2,7 @@
    Needle = the pull; little numbered flags = where you let go before, and whether that was short or long. The rope under it has strands that go one by one when you pull too hard.
    step(dt, { p 0..1, fray 0..1, live, gas, far = feet a full pull goes, goal = feet to the target }), word(w, tone), flag(p, tone), clear(), beat(), gone() */
 import { touch, view } from './core.js';
-import { $ } from './ui.js';
+import { $ } from './ui.js'; import { tx } from './theme.js';
 const O = 'stroke="#141a3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), N = 26, A = u => (-118 + u * 236) * Math.PI / 180, pt = (r, a) => `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
 const hue = u => u > .92 ? '#ff3b30' : `hsl(${(128 - u * 100).toFixed(0)} 88% 52%)`;
 export const yank = () => {
@@ -12,7 +12,7 @@ export const yank = () => {
   $('extra').append(e); const q = c => e.querySelector(c), [cd, zoom, white, fl, ray, sg, fg, nd, n1, wd] = ['.cdl', '.zoom', '.white', '.fl', '.ray', '.sg', '.fg', '.nd', '.n1', '.wd'].map(q), S = [...sg.children], RP = [0, 1, 2].map(i => q('.st' + i)), again = (o, c, k) => { o.className = c; void o.offsetWidth; o.className = c + ' ' + k; };
   const MX = q('.mx .yv'), MG = q('.mg .yv'), put = (e, w) => { if (e.textContent !== w) e.textContent = w; }; let t = 0, x = 0, vx = 0, kick = 0, wh = 0, bad = 0, hot = 0, cut = 0, nf = 0;
   return {
-    word(w, tone = '') { wd.textContent = w; again(wd, 'wd', 'in' + (tone ? ' ' + tone : '')); if (tone === 'no') bad = 1; else { kick = 1; if (tone === 'hot') wh = 1; } }, beat() { kick = 1; wh = .8; },
+    word(w, tone = '') { wd.textContent = tx(w); again(wd, 'wd', 'in' + (tone ? ' ' + tone : '')); if (tone === 'no') bad = 1; else { kick = 1; if (tone === 'hot') wh = 1; } }, beat() { kick = 1; wh = .8; },
     flag(p, tone) { nf++; const a = A(clamp(p)) * 180 / Math.PI; fg.insertAdjacentHTML('beforeend', `<g transform="rotate(${a.toFixed(1)})"><path d="M0 -44V-72" stroke="#fff" stroke-width="3.500"/><g transform="translate(0 -78) rotate(${(-a).toFixed(1)})"><circle r="9.500" fill="${tone > 0 ? '#ff7a2f' : tone < 0 ? '#4db8ff' : '#7dff5a'}" ${O}/><text y="4.500" style="font-size:12px;fill:#141a3c">${nf}</text></g></g>`); }, clear() { fg.innerHTML = ''; nf = 0; },
     step(dt, o) { t += dt; if (o.far) { put(MX, o.far + ' FT'); put(MG, o.goal + ' FT'); } const z = (a, b, k) => a + (b - a) * (1 - Math.exp(-dt * k)); vx += ((o.p - x) * 260 - vx * 24) * dt; x += vx * dt; hot = z(hot, clamp((o.p - .6) / .35), 6); kick = Math.max(0, kick - dt * 5); wh = Math.max(0, wh - dt * 3); bad = Math.max(0, bad - dt * 1.6); S.forEach((s, i) => { const u = (i + .5) / N, on = u < x; s.setAttribute('fill', on ? hue(u) : u > .92 ? '#5a2430' : '#2c3563'); }); const sh = (o.fray || 0) * 5 + bad * 4;
       nd.setAttribute('transform', `rotate(${(-118 + clamp(x, -.02, 1.02) * 236 + Math.sin(t * 60) * sh * .5).toFixed(1)})`); n1.textContent = Math.round(clamp(x) * 100); RP.forEach((r, i) => { const gone = (o.fray || 0) > (i + 1) / 3 - .02; r.setAttribute('transform', gone ? `translate(0 ${i * 3}) scale(.42 1) translate(-46 0)` : `translate(${(Math.sin(t * 50 + i * 2) * sh * .4).toFixed(1)} 0)`); r.setAttribute('opacity', gone ? .55 : 1); });

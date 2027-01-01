@@ -1,6 +1,6 @@
 /* What is written over the picture: panels, bars, words that pop up. */
 import { touch, view, down, up, held, feel, letters, KEY, cap } from './core.js';
-import { sfx, heard } from './sound.js';
+import { tx } from './theme.js'; import { sfx, heard } from './sound.js';
 import { gizmo, gizstep, gizclear } from './gizmo.js'; import { R, tell, rowdy } from './rowdy.js'; heard.f = tell;
 export const $ = id => document.getElementById(id);
 export const ui = $('ui');
@@ -14,7 +14,7 @@ export const MED = ['gold', 'silver', 'bronze'];
 /* a screen made of html; buttons carry data-k; arrows and enter walk through them */
 let cb = null, sel = -1;
 export function screen(html, f, o = {}) {
-  ui.innerHTML = html; cb = f; sel = -1; const L = btns(); L.forEach((b, i) => { b.onclick = () => { if (b.classList.contains('lock')) { sfx('bad'); } else sfx(b.dataset.s || 'pick'); f && f(b.dataset.k, b); }; });
+  ui.innerHTML = tx(html); cb = f; sel = -1; const L = btns(); L.forEach((b, i) => { b.onclick = () => { if (b.classList.contains('lock')) { sfx('bad'); } else sfx(b.dataset.s || 'pick'); f && f(b.dataset.k, b); }; });
   if (!touch && !o.nosel) { const i = Math.max(0, L.findIndex(b => b.dataset.first != null)); mark(i); }
 }
 const btns = () => [...ui.querySelectorAll('button')];
@@ -42,14 +42,14 @@ feel.f = (k, n) => { if (!k) { for (const c of caps) c.classList.remove('on'); r
 export const hud = {
   show(v) { $('hud').classList.toggle('hide', !v); document.body.classList.toggle('play', !!v); if (!v) hud.wipe(); },
   wipe() { gizclear(1); for (const i of ['hl', 'hr', 'ht', 'hbar', 'hs', 'pop', 'floats', 'extra', 'pads']) $(i).innerHTML = ''; $('hm').classList.add('hide'); $('cap').classList.add('hide'); popT = capT = 0; bars = []; caps = []; cued = ''; dot = null; hud._l = hud._r = hud._t = hud._s = ''; },
-  left(l, v, x) { const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._l) $('hl').innerHTML = hud._l = h; },
-  right(l, v, x) { const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._r) $('hr').innerHTML = hud._r = h; },
+  left(l, v, x) { l = tx(l); x = tx(x); const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._l) $('hl').innerHTML = hud._l = h; },
+  right(l, v, x) { l = tx(l); v = tx(v); x = tx(x); const h = `<div class="l">${l}</div><div class="v">${v}</div>${x ? `<div class="l">${x}</div>` : ''}`; if (h !== hud._r) $('hr').innerHTML = hud._r = h; },
   title(t, v, s) { $('hm').classList.remove('hide'); const h = `<div>${t}</div><span>${v || ''}</span>`; if (h !== hud._t) $('ht').innerHTML = hud._t = h; if (s != null && s !== hud._s) $('hs').innerHTML = hud._s = s; }, notitle() { $('hm').classList.add('hide'); },
   /* a power bar: zones [from, to, kind g p r], returns {mark(x), pin(x), fill(x), zones(z), flag(x)} */
   /* with o: one of the big standing contraptions (gizmo.js) */
   bar(z, o) { if (o) return gizmo(z, o); const e = document.createElement('div'); e.className = 'bar'; $('hbar').append(e); const zs = document.createElement('div'); e.append(zs); const el = c => { const q = document.createElement('div'); q.className = c; q.style.display = 'none'; e.append(q); return q; }, f = el('z f'), k = el('k'), fl = el('fl'), m = el('m'), p = (q, x) => { q.style.display = x == null ? 'none' : ''; if (x != null) q.style.left = Math.max(0, Math.min(1, x)) * 100 + '%'; }; const B = { e, mark: x => p(m, x), pin: x => p(k, x), flag: x => p(fl, x), fill: x => { f.style.display = x == null ? 'none' : ''; f.style.width = (x || 0) * 100 + '%'; }, zones: z => { zs.innerHTML = z.map(([a, b, c]) => `<div class="z ${c}" style="left:${a * 100}%;width:${(b - a) * 100}%"></div>`).join(''); }, gone: () => e.remove() }; B.zones(z || []); return B; },
   nobars() { $('hbar').innerHTML = ''; gizclear(); },
-  pop(t, c = '', s = 1.1, x) { if (c) said = c === 'bad' ? 'no' : 'ok'; const e = $('pop'); e.innerHTML = (R.on ? `<b class="bst">${t}</b>` : t) + (x ? `<small>${x}</small>` : ''); e.className = c; void e.offsetWidth; e.classList.add('go'); popT = s; },
+  pop(t, c = '', s = 1.1, x) { t = tx(t); x = tx(x); if (c) said = c === 'bad' ? 'no' : 'ok'; const e = $('pop'); e.innerHTML = (R.on ? `<b class="bst">${t}</b>` : t) + (x ? `<small>${x}</small>` : ''); e.className = c; void e.offsetWidth; e.classList.add('go'); popT = s; },
   float(x, y, t, c = '') { const e = document.createElement('span'); e.className = c; e.textContent = t; e.style.left = x + 'px'; e.style.top = y + 'px'; $('floats').append(e); setTimeout(() => e.remove(), 900); },
   say(who, t, s = 3.2) { const e = $('cap'); e.innerHTML = `<b>${who}:</b> ${esc(t)}`; e.classList.remove('hide'); capT = s; },
   /* buttons for thumbs. With a keyboard the same line of text ('LEFT, RIGHT: RUN &nbsp; SPACE: HOP') becomes little keys that go down with the real ones */

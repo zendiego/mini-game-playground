@@ -2,6 +2,7 @@
 import { stage, drop, size, look, draw, listen, pads, view, cam, held, touch, aside } from './core.js';
 import { CAST, who } from './people.js';
 import { clamp } from './geo.js';
+import { wear, list as worlds, pick as worn, choose } from './theme.js'; import './th_space.js'; import './th_cyber.js'; import './th_fantasy.js';
 import { awake, state as awakeBy } from './awake.js';
 import { calm } from './rowdy.js';
 import { hud, screen, clear, uiKeys, buckle, MED, $, esc, keyed } from './ui.js';
@@ -31,7 +32,7 @@ let side = false, home = null, run = null, act = null, timers = [], paused = fal
 const after = (s, f) => timers.push([s, f]);
 
 /* ---- menus ---- */
-function goHome() { act = null; run = null; timers = []; hud.show(false); if (home && home.dead) home = null; if (!home) home = new Home(); listen(uiKeys); snd.level(.5); snd.play('porch'); }
+function goHome() { wear(null); act = null; run = null; timers = []; hud.show(false); if (home && home.dead) home = null; if (!home) home = new Home(); listen(uiKeys); snd.level(.5); snd.play('porch'); }
 function title() {
   goHome(); home.mode = 'title'; home.cast(view.tall ? ['meemaw', 'dale', 'cletus', 'loretta'] : ['wanda', 'earl', 'meemaw', 'dale', 'cletus', 'tammy', 'otis', 'scooter', 'smoke']);
   screen(`<div class="scr" id="title"><div><h1>MINI-GAME <span>PLAYGROUND</span></h1><div class="sub">${EVENTS.length} SMALL GAMES. PLAY THEM, RATE THEM, MAKE THEM BETTER.</div></div><div class="menu"><button data-k="one" data-first>PICK A GAME<small>ONE AT A TIME</small></button><button class="alt" data-k="few">MIX<small>4 GAMES BY CHANCE</small></button><button class="alt" data-k="all">PLAY ALL<small>${EVENTS.length} IN A ROW</small></button><button class="alt" data-k="lab">STATS<small>HOW GOOD IS IT?</small></button></div></div>`,
@@ -48,7 +49,7 @@ function cast(list) {
 }
 function events() {
   goHome(); home.mode = 'title'; home.cast([]);
-  screen(`<div class="scr shade" id="evs"><h2>PICK A GAME</h2><div id="evg">${EVENTS.map((e, i) => { const b = SAVE.best[e.id]; return `<button class="ev" data-k="${e.id}" ${i ? '' : 'data-first'}><img src="${img('e', e.id)}" alt=""><div><strong>${e.name}</strong><small>${b ? `<i>${e.fmt(b.v)}</i>` : ''}</small></div></button>`; }).join('')}</div><button class="alt" data-k="back" data-s="back">BACK</button></div>`,
+  screen(`<div class="scr shade" id="evs"><h2>PICK A GAME</h2><div id="evg">${EVENTS.map((e, i) => { const b = SAVE.best[e.id]; return `<button class="ev" data-k="${e.id}" ${i ? '' : 'data-first'}><img src="${img('e', e.id)}" alt=""><div>${worlds(e).length > 1 ? `<em class="evt">${worlds(e).length} THEMES</em>` : ''}<strong>${e.name}</strong><small>${b ? `<i>${e.fmt(b.v)}</i>` : ''}</small></div></button>`; }).join('')}</div><button class="alt" data-k="back" data-s="back">BACK</button></div>`,
     k => { if (k === 'back') return cast(null); const e = EVENTS.find(e => e.id === k); if (e) { run = { list: [e], i: 0, pts: {}, foes: foes(), one: true }; begin(); } });
 }
 const openLab = () => { goHome(); home.mode = 'title'; home.cast([]); lab(EVENTS, { back: title, play: e => { run = { list: [e], i: 0, pts: {}, foes: foes(), one: true }; begin(); } }); };
@@ -64,9 +65,13 @@ function begin() {
     count(f) { ['3', '2', '1'].forEach((n, i) => after(i * .62, () => { hud.pop(n, '', .58); sfx('count'); })); after(1.86, () => { hud.pop('GO!', 'good', .7); sfx('go'); f(); }); },
     finish(v, o = {}) { if (G.over) return; G.over = true; after(o.wait == null ? 1.3 : o.wait, () => result(e, v, o)); } };
   stats.see(e.id, { solo: run.one, lvl: SAVE.lvl, touch }); G.part = stats.part; G.lap = stats.lap;
-  calm(e.gz); document.body.classList.toggle('gz', !!e.gz); act = e.make(G); act.G = G; act.live = false; listen(uiKeys); snd.level(.32); snd.play(e.song === 'barn' ? 'porch' : e.song);
-  side = true; screen(`<div class="mid side"><h2>${e.name}</h2>${run.one ? '' : `<div class="real">GAME ${run.i + 1} OF ${run.list.length}</div>`}<p class="joke">${e.joke}</p><div class="how">${(touch ? e.touch : e.keys).map(q => `<div>${keyed(q)}</div>`).join('')}</div><div class="row"><button class="alt" data-k="quit" data-s="back">QUIT</button><button data-k="go" data-first>START</button></div></div>`,
-    k => { if (k === 'quit') return leave(); if (k === 'go') { side = false; aside(0); clear(); hud.show(true); listen({ down: (q, v) => q === 'esc' ? pause() : q === 'mute' ? mute() : act && act.live && !G.over && act.down && act.down(q, v), up: (q, v) => act && act.live && act.up && act.up(q, v) }); snd.level(.42); act.live = true; stats.start(); act.start(); } });
+  calm(e.gz); document.body.classList.toggle('gz', !!e.gz); dress(e, G);
+}
+/* build it in the chosen world (theme.js) and show its start card; another world on the card = build it again */
+function dress(e, G, again) {
+  if (act) { if (act.end) act.end(); drop(act.scene); hud.wipe(); cam.clearViewOffset(); } wear(e); const W = worlds(e), on = worn(e); act = e.make(G); act.G = G; act.live = false; listen(uiKeys); snd.level(.32); snd.play(e.song === 'barn' ? 'porch' : e.song);
+  side = true; screen(`<div class="mid side"><h2>${e.name}</h2>${run.one ? '' : `<div class="real">GAME ${run.i + 1} OF ${run.list.length}</div>`}<p class="joke">${e.joke}</p>${W.length > 1 ? `<div class="thm"><span>THEME</span>${W.map(t => `<button data-k="th:${t.id}" data-s="tick" class="${t === on ? 'on' : ''}" ${again && t === on ? 'data-first' : ''} style="--a:${t.col[0]};--b:${t.col[1]}">${t.name}</button>`).join('')}</div>` : ''}<div class="how">${(touch ? e.touch : e.keys).map(q => `<div>${keyed(q)}</div>`).join('')}</div><div class="row"><button class="alt" data-k="quit" data-s="back">QUIT</button><button data-k="go" ${again ? '' : 'data-first'}>START</button></div></div>`,
+    k => { if (k === 'quit') return leave(); if (k.startsWith('th:')) { choose(k.slice(3)); return dress(e, G, 1); } if (k === 'go') { side = false; aside(0); clear(); hud.show(true); listen({ down: (q, v) => q === 'esc' ? pause() : q === 'mute' ? mute() : act && act.live && !G.over && act.down && act.down(q, v), up: (q, v) => act && act.live && act.up && act.up(q, v) }); snd.level(.42); act.live = true; stats.start(); act.start(); } });
 }
 function leave() { stats.quit(); side = false; cam.clearViewOffset(); const d = act; if (d && d.end) d.end(); act = null; hud.show(false); if (d) drop(d.scene); const one = run && run.one; run = null; paused = false; one ? events() : title(); }
 const VERN = 'VERN', DAR = 'DARLENE';
@@ -83,6 +88,7 @@ function table() {
   screen(`<div class="mid"><h2>${last ? 'FINAL STANDINGS' : 'STANDINGS SO FAR'}</h2><div class="real">AFTER ${run.i + 1} OF ${run.list.length} GAMES</div><table>${L.map((id, i) => `<tr class="${id === SAVE.me ? 'me' : ''}"><td>${i + 1}</td><td>${who(id).name}</td><td>${run.med[id].map((n, k) => n ? buckle(MED[k]).repeat(n > 3 ? 1 : n) + (n > 3 ? '×' + n : '') : '').join('')}</td><td class="n">${run.pts[id]}</td></tr>`).join('')}</table>${last ? '' : `<div>NEXT UP: <b>${run.list[run.i + 1].name}</b></div>`}<div class="row"><button data-k="next" data-first>${last ? 'TO THE PODIUM' : 'NEXT GAME'}</button></div></div>`, () => { drop(act && act.scene); act = null; if (last) finale(L); else { run.i++; begin(); } });
 }
 function finale(L) {
+  wear(null);
   const r = L.indexOf(SAVE.me), c = who(SAVE.me); const p = podium(L, SAVE.me); act = { scene: p.scene, step: p.step, live: true, show: true }; snd.level(.5); snd.play('fire'); sfx('cheer'); after(.6, () => sfx('yeehaw')); let gus = ''; if (r === 0) { SAVE.wins++; if (!SAVE.gus) { SAVE.gus = true; gus = '<div><i>SOMETHING TALL STEPPED OUT OF THE TREE LINE. COUSIN GUS JOINS THE CAST.</i></div>'; } } keep(); listen(uiKeys);
   screen(`<div class="mid low"><h2>${r === 0 ? 'CHAMPION!' : r < 3 ? 'ON THE PODIUM!' : 'NEXT TIME!'}</h2><div><b>${c.name}:</b> "${r < 3 ? c.win : c.lose}"</div>${gus}<div class="row"><button data-k="t" data-first>BACK TO THE START</button></div></div>`, () => { drop(act.scene); act = null; run = null; title(); });
 }
