@@ -1,4 +1,4 @@
-/* THE PLACE AROUND THE TRUCK PULL CATAPULT: stands full of people, a band, wobbling tube men, balloons, a plane with a banner, fireworks, and for each of the 12 levels (farms.js) a sky, colours and scenery of its own.
+/* THE PLACE AROUND THE PINBALL CATAPULT: stands full of people, a band, wobbling tube men, balloons, a plane with a banner, fireworks, and for each of the 12 levels (farms.js) a sky, colours and scenery of its own.
    fair(s, { sfx, touch }) → { set(level, X = where the target is), step(dt, { t, look: the x everybody looks at, pull 0..1, fly, live, wide }), hit(x, how: 1 cheers, -1 groans), launch(), win() }.
    The crowd is ONE instanced mesh: arms, jumps, turned heads and the wave all happen on the graphics card (FAN below), so 800 people cost one draw call and no work here.
    Rules: what stands right behind the target stays calm (a plain coloured wall for the lower half, people faded a little towards the sky's colour behind it, scenery further off); nothing red in the wall, because the scarecrows are red. */

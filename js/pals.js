@@ -1,4 +1,4 @@
-/* The newer animals of the Truck Pull Catapult: hens (egg bombs), an armadillo (bowling), a gopher (wrecks the room he hits), a mule (kicks things far), a skunk (stinks up a room), a beaver (chews a post), a rooster (shakes them off), a llama (spits), a possum (plays dead). Models, card faces, little job pictures. What they do is in ev_cata.js. */
+/* The newer animals of the Pinball Catapult: hens (egg bombs), an armadillo (bowling), a gopher (wrecks the room he hits), a mule (kicks things far), a skunk (stinks up a room), a beaver (chews a post), a rooster (shakes them off), a llama (spits), a possum (plays dead). Models, card faces, little job pictures. What they do is in ev_cata.js. */
 import { T, make } from './geo.js';
 import { beast, chicken } from './props.js';
 import { donkey, alpaca } from './critters.js';
