@@ -7,8 +7,8 @@ export const ui = $('ui');
 document.body.classList.toggle('touch', touch);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-/* the prize is a belt buckle */
-export const buckle = k => { const [a, b] = { gold: ['#ffd23f', '#c98a1e'], silver: ['#e4eaf4', '#8f9ab0'], bronze: ['#e09a5a', '#8f5426'], none: ['#454d78', '#2d3560'] }[k]; return `<svg viewBox="0 0 64 44" aria-label="${k} buckle"><rect x="1" y="3" width="62" height="38" rx="17" fill="${b}"/><rect x="4" y="5" width="56" height="33" rx="15" fill="${a}"/><rect x="9" y="10" width="46" height="23" rx="11" fill="${b}"/><path d="M32 12l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${a}"/></svg>`; };
+/* the prize is a medal */
+export const buckle = k => { const [a, b] = { gold: ['#ffd23f', '#c98a1e'], silver: ['#e4eaf4', '#8f9ab0'], bronze: ['#e09a5a', '#8f5426'], none: ['#454d78', '#2d3560'] }[k]; return `<svg viewBox="0 0 64 44" aria-label="${k} medal"><circle cx="32" cy="22" r="21" fill="${b}"/><circle cx="32" cy="21" r="18.500" fill="${a}"/><circle cx="32" cy="21" r="14" fill="${b}"/><path d="M32 11l2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.9z" fill="${a}"/></svg>`; };
 export const MED = ['gold', 'silver', 'bronze'];
 
 /* a screen made of html; buttons carry data-k; arrows and enter walk through them */

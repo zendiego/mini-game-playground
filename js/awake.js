@@ -16,7 +16,7 @@ function drop() { const l = lock; lock = null; if (l) l.release().catch(() => { 
 function roll(tap) {
   if (rolling || !film && !tap) return;
   if (!film) {
-    film = document.createElement('video'); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.setAttribute('disableremoteplayback', ''); film.title = 'Redneck Olympiads'; film.tabIndex = -1; film.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+    film = document.createElement('video'); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.setAttribute('disableremoteplayback', ''); film.title = 'Mini-Game Playground'; film.tabIndex = -1; film.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
     for (const [f, t] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = 'img/awake.' + f; s.type = t; film.append(s); }
     /* jumps back before the end, a film that stops lets go */ film.addEventListener('timeupdate', () => { if (film.currentTime > 9) film.currentTime = Math.random(); }); film.addEventListener('ended', () => { rolling = false; }); film.addEventListener('pause', () => { rolling = false; }); document.body.append(film);
   }
