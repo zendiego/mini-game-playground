@@ -97,8 +97,8 @@ export function person(c) {
   };
   const leg = s => {
     const a = G(hips, s * (.082 + g * .045), -.04, 0), f = bib || pants, bare = c.bare, shin = c.shorts || c.skirt;
-    put(a, b => { b.cap([0, 0, 0], [0, -.41, 0], .083 * lw, .06 * lw, shin ? sk : f, 10); if (c.shorts) b.tube([[-c.shorts, .09 * lw, .09 * lw], [-.05, .096 * lw, .096 * lw], [.02, .09 * lw, .09 * lw]], f, 10); });
-    const e = G(a, 0, -.41, 0); put(e, b => { b.cap([0, 0, 0], [0, -.37, 0], .058 * lw, .042 * lw, shin ? sk : f, 10); if (!shin && !c.boots) b.tube([[-.4, .062 * lw, .066 * lw], [-.3, .055 * lw, .058 * lw]], f, 10); if (c.boots) { b.tube([[-.4, .054, .058], [-.24, .064 * lw, .068 * lw], [-.13, .07 * lw, .074 * lw]], c.boots === 1 ? shoe : c.boots, 10); } if (c.sock) b.tube([[-.39, .046, .046], [-.26, .054 * lw, .054 * lw]], c.sock, 10); });
+    put(a, b => { b.cap([0, 0, 0], [0, -.41, 0], .083 * lw, .06 * lw, c.hose || (shin ? sk : f), 10); if (c.shorts) b.tube([[-c.shorts, .09 * lw, .09 * lw], [-.05, .096 * lw, .096 * lw], [.02, .09 * lw, .09 * lw]], f, 10); });
+    const e = G(a, 0, -.41, 0); put(e, b => { b.cap([0, 0, 0], [0, -.37, 0], .058 * lw, .042 * lw, !c.calf && c.hose || (shin ? sk : f), 10); if (!shin && !c.boots) b.tube([[-.4, .062 * lw, .066 * lw], [-.3, .055 * lw, .058 * lw]], f, 10); if (c.boots) { b.tube([[-.4, .054, .058], [-.24, .064 * lw, .068 * lw], [-.13, .07 * lw, .074 * lw]], c.boots === 1 ? shoe : c.boots, 10); } if (c.sock) b.tube([[-.39, .046, .046], [-.26, .054 * lw, .054 * lw]], c.sock, 10); });
     const w = G(e, 0, -.41, 0); put(w, b => { const q = shoe; b.tube([[-.075, .044, .12, 0, .045], [-.04, .046, .12, 0, .045], [0, .042, .07, 0, .012], [.03, .038, .045]], [mix(q, '#000000', .45), q, q], 10); }); return { a, e, w };
   };
   const P = { root: R, body, hips, tor, head: hd, L: arm(1), R: arm(-1), l: leg(1), r: leg(-1), cfg: c, k, now: {}, tgt: {} };
