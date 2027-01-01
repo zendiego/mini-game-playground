@@ -2,7 +2,7 @@
    deck = an upper level on balloons: solid from above, open from below, with a hay bale at its right end. The rest only answers, it never stops a flight:
    cow = a cow under balloons, a bumper with a kick; pan = a skillet that gives the pinball more time; ufo = a flying hubcap that beams him up and shoots him down hard; drop = something heavy under two balloons, bump by bump they pop and it comes down on the farm; tin = the six pie tins that spell YEEHAW. */
 import { T, make, mix, TAU } from './geo.js';
-import { inked } from './fairs.js';
+import { inked } from './ink.js';
 import { cow } from './props.js'; import { own } from './theme.js';
 /* another world: cata.sky = { balloon(b, colour, h), deck(b, w, th, n), bale(b), plate: [rim, face, letter, lit rim, lit face, lit letter], pan, ufo } draws the same things in the same places */
 const Q = () => own('cata').sky || {};
@@ -24,30 +24,31 @@ export const deck = (w, th) => { const g = new T.Group(); g.add(ink(make(b => { 
   for (const s of [-1, 1]) for (const k of [0, 1]) { const q = balloon(BAL[(s > 0 ? 2 : 0) + k], 2 + k * .5); q.position.set(s * (w / 2 - .25 - k * .12), th / 2, -.85); q.rotation.z = -s * (.02 + k * .14); g.add(q); } return g; };
 export const bale = () => ink(make(Q().bale || (b => { b.box(0, -.5, 0, .7, 1, 1.5, '#e6c04e', { top: '#f3d873' }); for (const y of [-.2, .2]) b.box(0, y, 0, .73, .06, 1.53, '#b4552a'); })));
 
-/* WHERE: d = decks [x, width, how much higher than the first one may hang], i = what hangs there [kind, x, height], c = the curve of the six tins. x from the middle of the farm (-7.5 to 7.5), heights from the lowest deck up (0 to 5). The decks are on the right: a shot for the farm passes left of them and under them, one that is too long lands up there */
+/* WHERE: w = the scarecrows that stand on the lowest deck [kind, where on it from -1 to 1]; every one gives the level another turn (perch). d = decks [x, width, how much higher than the first one may hang], i = what hangs there [kind, x, height], c = the curve of the six tins. x from the middle of the farm (-7.5 to 7.5), heights from the lowest deck up (0 to 5). The decks are on the right: a shot for the farm passes left of them and under them, one that is too long lands up there */
 const CURVE = { arch: u => 1 + 3.4 * Math.sin(u * Math.PI), rise: u => .5 + u * 4, fall: u => 4.4 - u * 3.4, wave: u => 2.6 + 1.7 * Math.sin(u * TAU), bowl: u => 4.3 - 3 * Math.sin(u * Math.PI), top: () => 4.5, zig: (u, i) => i % 2 ? 4.2 : 1.6, hill: u => 1.4 + 3 * Math.sin(u * Math.PI * 1.5) ** 2 };
 const A = [[4.6, 5.2, 0]], A2 = [[5, 4.4, 0]], B2 = [[2.6, 3.8, 0], [6.3, 3.2, 3.1]], C2 = [[5.6, 4, 0], [1.6, 3.2, 3.2]];
 export const SKIES = [
   { d: A, c: 'arch', i: [['cow', -3.4, 1.2]] },
-  { d: A, c: 'rise', i: [['pan', -6, 2.6], ['drop', -2.2, 3.4, 'piano']] },
-  { d: A2, c: 'top', i: [['ufo', -3.6, 1.6], ['cow', .6, 2] ] },
-  { d: A, c: 'wave', i: [['drop', -4.6, 1, 'tank'], ['pan', -.6, 1.4]] },
-  { d: B2, c: 'fall', i: [['cow', -6, 1], ['drop', -2.4, .9, 'piano']] },
-  { d: A, c: 'bowl', i: [['ufo', -5.6, 1.2], ['drop', -.6, 3.8, 'bell'], ['pan', 4.6, 4.2]] },
-  { d: A2, c: 'zig', i: [['cow', -4.6, 2.9], ['pan', 0, 2.8]] },
-  { d: B2, c: 'arch', i: [['ufo', -2.6, 1.5], ['cow', -6.4, 3.6]] },
-  { d: A, c: 'hill', i: [['drop', -5.8, 2.8, 'piano'], ['drop', -2.2, 2.8, 'tank'], ['pan', 4.4, 4.4]] },
-  { d: B2, c: 'rise', i: [['cow', -5.4, 3.4], ['ufo', -5, .8]] },
-  { d: A, c: 'wave', i: [['drop', -3.4, 1.2, 'bell'], ['ufo', .2, 3.6], ['cow', -6.6, 1]] },
-  { d: B2, c: 'top', i: [['drop', -4, 2, 'piano'], ['pan', -1, 2.4], ['cow', -6.8, 1.4]] },
-  { d: C2, c: 'fall', i: [['pan', -5.6, 1.2], ['drop', -2.2, 1, 'tank']] },
-  { d: B2, c: 'bowl', i: [['cow', -3, 3.8], ['ufo', -6.4, 1.2], ['drop', .2, 4, 'bell']] },
-  { d: A2, c: 'zig', i: [['ufo', -.8, 2.9], ['drop', -4.4, 2.8, 'piano'], ['cow', 4.8, 4]] },
+  { d: A, w: [['wee', .2]], c: 'rise', i: [['pan', -6, 2.6], ['drop', -2.2, 3.4, 'piano']] },
+  { d: [[3.9, 3.8, 0]], w: [['crow', .2]], c: 'top', i: [['ufo', -3.6, 1.6], ['cow', .6, 2] ] },
+  { d: A, w: [['wee', -.1], ['wee', .4]], c: 'wave', i: [['drop', -4.6, 1, 'tank'], ['pan', -.6, 1.4]] },
+  { d: B2, w: [['wee', .2]], c: 'fall', i: [['cow', -6, 1], ['drop', -2.4, .9, 'piano']] },
+  { d: A, w: [['crow', .2]], c: 'bowl', i: [['ufo', -5.6, 1.2], ['drop', -.6, 3.8, 'bell']] },
+  { d: A2, w: [['wee', .2]], c: 'zig', i: [['cow', -4.6, 2.9], ['pan', 0, 2.8]] },
+  { d: [[0, 3.2, 0], [6.3, 3.2, 3.1]], w: [['wee', .1]], c: 'arch', i: [['ufo', -2.6, 1.5], ['cow', -6.4, 3.6]] },
+  { d: A, w: [['wee', -.1], ['crow', .4]], c: 'hill', i: [['drop', -5.8, 2.8, 'piano'], ['drop', -2.2, 2.8, 'tank']] },
+  { d: B2, w: [['wee', .2]], c: 'rise', i: [['cow', -5.4, 3.4], ['ufo', -5, .8]] },
+  { d: A, w: [['wee', .2]], c: 'wave', i: [['drop', -3.4, 1.2, 'bell'], ['ufo', .2, 3.6]] },
+  { d: B2, w: [['wee', .2]], c: 'top', i: [['drop', -4, 2, 'piano'], ['pan', -1, 2.4]] },
+  { d: [[4.6, 3.6, 0], [1, 3.2, 3.2]], w: [['wee', .2]], c: 'fall', i: [['pan', -5.6, 1.2], ['drop', -2.2, 1, 'tank']] },
+  { d: B2, w: [['wee', .2]], c: 'bowl', i: [['cow', -3, 3.8], ['ufo', -6.4, 1.2]] },
+  { d: A2, w: [['hulk', .2]], c: 'zig', i: [['ufo', -.8, 2.9], ['drop', -4.4, 2.8, 'piano']] },
 ];
+export const perch = n => (SKIES[n % SKIES.length].w || []).length;
 const R = { cow: 1.05, pan: .86, ufo: 1.15, drop: 1.05 };
 /* → { decks: [{ x, y, w }], things: [{ k, x, y, r, what, ch }] }, y of a deck = its floor; base = how high the lowest deck has to hang here; over(x0, x1) = how high the farm reaches there */
-export const sky = (n, over, left = 0) => { const q = SKIES[n % SKIES.length], decks = [], things = []; let base = 7;
-  for (const [x1, w, up] of q.d) { const x = x1 - left; const y = Math.max(7 + up, over(x - w / 2 - .6, x + w / 2 + .6) + 2.2 + up); decks.push({ x, y, w }); } base = Math.min(...decks.map(d => d.y)) + .4; const top = base + 5;
-  /* out of each other's way, and the decks' */ const free = (x, y, r) => decks.every(d => Math.abs(x - d.x) > d.w / 2 + r + .2 || y - r > d.y + 1.7 || y + r < d.y - .5) && things.every(o => Math.hypot(o.x - x, o.y - y) > o.r + r + .35 && !(o.k !== 'tin' && Math.abs(o.x - x) < .9 && y > o.y && y - o.y < 2.3)), put = (k, x, y, r, ex) => { let b = null; for (const dy of [0, .5, -.5, 1, -1, 1.5, -1.5, 2, -2, 2.6, -2.6, 3.2, -3.2]) for (const dx of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.4, -2.4]) { const X = Math.max(-7.3, Math.min(7.3, x + dx)), Y = y + dy; if (!b && Y >= base + .2 && Y <= top + .3 && free(X, Y, r)) b = [X, Y]; } b = b || [x, y]; things.push({ k, x: b[0], y: b[1], r, ...ex }); };
+/* lane(x, y, r) = true where nothing may hang: the way of a good shot */ export const sky = (n, over, left = 0, lane = null) => { const q = SKIES[n % SKIES.length], decks = [], things = []; let base = 7;
+  for (const [x1, w, up] of q.d) { const x = x1 - left; const y = Math.max(7 + up, over(x - w / 2 - .6, x + w / 2 + .6) + 1.8 + up); decks.push({ x, y, w }); } base = Math.min(...decks.map(d => d.y)) + .4; const top = base + 5;
+  /* out of each other's way, and the decks' */ const free = (x, y, r) => !(lane && lane(x, y, r)) && y - r > over(x - r, x + r) + .5 && decks.every(d => Math.abs(x - d.x) > d.w / 2 + r + .2 || y - r > d.y + 1.7 || y + r < d.y - .5) && things.every(o => Math.hypot(o.x - x, o.y - y) > o.r + r + .35 && !(o.k !== 'tin' && Math.abs(o.x - x) < 1 + r && y > o.y && y - o.y < (o.k === 'ufo' ? 1.6 : 2.5) + r) /* their balloons */ ) && decks.every(d => [-1, 1].every(s => Math.abs(x - d.x - s * (d.w / 2 - .3)) > .7 + r || y < d.y || y > d.y + 3.4 + r)), put = (k, x, y, r, ex) => { /* the free place nearest to where it was meant to hang */ let b = null, m = 1e9; for (const up of [.8, 3]) if (!b) for (let Y = base + .2; Y <= top + up; Y += .35) for (let X = -7.3; X <= 7.31; X += .5) { const d = Math.hypot(X - x, (Y - y) * 1.2); if (d < m && free(X, Y, r)) { m = d; b = [X, Y]; } } if (!b) { if (k !== 'tin') return; /* no room for it in this level */ b = [x, y]; } things.push({ k, x: b[0], y: b[1], r, ...ex }); };
   for (const [k, x, y, what] of q.i) put(k, x, base + y, R[k], { what }); [...'YEEHAW'].forEach((ch, i) => { const u = i / 5; put('tin', -6.6 + u * 13.2, base + CURVE[q.c](u, i), .7, { ch }); });
-  return { decks, things, top: Math.max(top + 1.6, ...decks.map(d => d.y + 3)) }; };
+  return { decks, things, crows: q.w || [], top: Math.max(top + 1.6, ...things.map(o => o.y + o.r + .6), ...decks.map(d => d.y + 3)) }; };
